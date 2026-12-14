@@ -1,0 +1,162 @@
+/* Photo mode (ADR-036): drag surface, bottom bar, shutter flash. Logical properties for RTL. */
+.photo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.photo-surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.photo-surface:active {
+  cursor: grabbing;
+}
+.photo-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  pointer-events: none;
+  animation-name: photo-flash;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+@keyframes photo-flash {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.photo-hint,
+.photo-error {
+  position: absolute;
+  inset-inline-start: 50%;
+  margin: 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  translate: -50% 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--c-panel);
+  color: var(--c-ink);
+  font-size: 0.85rem;
+  text-align: center;
+}
+[dir='rtl'] .photo-hint,
+[dir='rtl'] .photo-error {
+  translate: 50% 0;
+}
+.photo-hint {
+  inset-block-start: calc(12px + var(--safe-top));
+  color: var(--c-ink-dim);
+}
+.photo-error {
+  inset-block-start: calc(56px + var(--safe-top));
+  background: #8a2a22;
+  font-weight: 700;
+}
+.photo-bar {
+  position: absolute;
+  inset-inline: calc(12px + var(--safe-start)) calc(12px + var(--safe-end));
+  inset-block-end: calc(10px + var(--safe-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--c-panel);
+  color: var(--c-ink);
+  pointer-events: auto;
+}
+.photo-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+  font-size: 0.8rem;
+  color: var(--c-ink-dim);
+}
+.photo-slider b {
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+.photo-slider input[type='range'] {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--c-accent);
+}
+.photo-look {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+  color: var(--c-ink-dim);
+}
+.photo-look .segmented button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.photo-actions button {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--c-ink);
+  background: rgb(255 255 255 / 12%);
+}
+.photo-actions .photo-take {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+.photo-actions button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+@media (max-height: 480px) {
+  .photo-bar {
+    padding: 4px 10px;
+    gap: 0 14px;
+  }
+  .photo-hint {
+    display: none;
+  }
+  .photo-slider {
+    min-width: 120px;
+  }
+}
+/* Rule-of-thirds guide: screen only, never in the saved picture. */
+.photo-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(33.333% - 0.5px), rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.45) calc(33.333% + 0.5px), transparent 0, transparent calc(66.667% - 0.5px), rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.45) calc(66.667% + 0.5px), transparent 0),
+    linear-gradient(to bottom, transparent calc(33.333% - 0.5px), rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.45) calc(33.333% + 0.5px), transparent 0, transparent calc(66.667% - 0.5px), rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.45) calc(66.667% + 0.5px), transparent 0);
+}
+.photo-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.85rem;
+}
+.photo-toggles label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}

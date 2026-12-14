@@ -1,0 +1,68 @@
+/* Homes (G13): the door panel and the lie-low chip. Logical properties for RTL; 48 px targets. */
+.home-name {
+  margin-block: 0 10px;
+  font-weight: 700;
+}
+.home-actions {
+  display: grid;
+  gap: 8px;
+}
+.home-actions button {
+  min-block-size: 48px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.home-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.home-actions button:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+.home-actions .home-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--c-panel);
+  color: var(--c-ink);
+}
+.home-check {
+  inline-size: 18px;
+  block-size: 18px;
+  border: 2px solid var(--c-ink-dim);
+  border-radius: 4px;
+}
+.home-toggle[aria-pressed='true'] .home-check {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+}
+.home-price,
+.home-hint {
+  margin: 0;
+  color: var(--c-ink-dim);
+  font-size: 0.85rem;
+}
+.home-note {
+  margin-block: 12px 0;
+}
+.home-lielow {
+  margin: 0;
+  padding: 6px 12px;
+  border-inline-start: 4px solid #3fae6a;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  color: var(--c-ink);
+  font-size: 0.9rem;
+}
+.home-lielow.is-seen,
+.home-lielow.is-left {
+  border-inline-start-style: dashed;
+  border-inline-start-color: #c0283f;
+}

@@ -1,0 +1,106 @@
+/* Tailor / barber panel (FEATURE_GAP #10): at the inline-end side, the player stays visible in the middle. */
+.shop-panel {
+  position: absolute;
+  inset-block: calc(16px + var(--safe-top)) calc(16px + var(--safe-bottom));
+  inset-inline-end: calc(16px + var(--safe-end));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(420px, 46vw);
+  border-radius: 18px;
+  background: var(--fd-surface, rgb(18 27 34 / 90%));
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 12%),
+    0 18px 40px rgb(0 0 0 / 45%);
+  color: var(--c-ink);
+  z-index: 20;
+}
+.shop-head {
+  padding: 14px 18px 6px;
+}
+.shop-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--c-accent);
+}
+.shop-head p {
+  margin: 4px 0 0;
+  color: var(--c-ink-dim);
+  font-size: 0.85rem;
+}
+.shop-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 18px;
+}
+.shop-foot {
+  display: grid;
+  gap: 6px;
+  padding: 10px 18px 14px;
+  border-block-start: 1px solid rgb(255 255 255 / 10%);
+}
+.shop-price,
+.shop-note {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.shop-price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.shop-note.bought {
+  color: var(--fd-ok, #6fbf7f);
+}
+.shop-note.poor {
+  color: var(--fd-danger, #e0574a);
+}
+.shop-buttons {
+  display: flex;
+  gap: 8px;
+}
+.shop-buttons button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgb(255 255 255 / 10%);
+  color: var(--c-ink);
+}
+.shop-buttons button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.shop-buttons .shop-buy {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+@media (max-height: 500px) {
+  .shop-panel {
+    inset-block: calc(6px + var(--safe-top)) calc(6px + var(--safe-bottom));
+    width: min(440px, 52vw);
+  }
+  .shop-head {
+    padding: 8px 14px 2px;
+  }
+  .shop-head p {
+    display: none;
+  }
+  .shop-body {
+    padding: 4px 14px;
+  }
+  .shop-foot {
+    padding: 6px 14px 8px;
+  }
+}
+/* Upright phone: 46vw would be a sliver, so the panel becomes a bottom sheet and the player stays visible above it. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .shop-panel {
+    inset-block-start: auto;
+    inset-inline: calc(8px + var(--safe-start)) calc(8px + var(--safe-end));
+    width: auto;
+    height: min(60dvh, 520px);
+  }
+}

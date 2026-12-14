@@ -1,0 +1,10 @@
+{
+  "screen": {
+    "rotate": "Turn your phone sideways to play",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Leave fullscreen",
+    "install": "Install the game",
+    "installLabel": "Play as an app",
+    "installIos": "On iPhone: Share, then Add to Home Screen"
+  }
+}

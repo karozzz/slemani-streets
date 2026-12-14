@@ -1,0 +1,2579 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  /* No pull-to-refresh or rubber-band bounce under a swipe. */
+  overscroll-behavior: none;
+  background: var(--c-panel-solid);
+  color: var(--c-ink);
+  font-family: var(--font-ui);
+}
+#world {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#ui button {
+  pointer-events: auto;
+  font: inherit;
+}
+/* Holding a touch control must not select its label, raise the long-press menu or flash a tap highlight. */
+#world,
+.foot-controls,
+.drive-controls {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Long ckb/ar words wrap instead of spilling out of a box. */
+#ui {
+  overflow-wrap: break-word;
+}
+/* Baseline keyboard ring for any control without its own; `:where` keeps it weaker than every feature's rule. */
+:where(#ui) :focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  padding-block: calc(12px + var(--safe-top)) calc(10px + var(--safe-bottom));
+  padding-inline: calc(14px + var(--safe-start)) calc(14px + var(--safe-end));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hud-stats {
+  position: absolute;
+  inset-block-start: calc(76px + var(--safe-top));
+  inset-inline-end: calc(14px + var(--safe-end));
+  background: var(--c-panel);
+  border-radius: var(--radius);
+  padding-block: 6px;
+  padding-inline: 10px;
+  display: grid;
+  gap: 2px;
+  font-size: 0.72rem;
+  min-width: 190px;
+}
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stat-label {
+  color: var(--c-ink-dim);
+}
+.stat-value {
+  font-variant-numeric: tabular-nums;
+}
+.hud-bottom {
+  margin-block-start: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gap);
+  font-size: 0.72rem;
+}
+.hud-bottom p {
+  margin: 0;
+  background: var(--c-panel);
+  border-radius: var(--radius);
+  padding-block: 5px;
+  padding-inline: 10px;
+}
+.attribution {
+  margin-inline-start: auto !important;
+  color: var(--c-ink-dim);
+  max-width: 60%;
+  font-size: 0.62rem;
+  opacity: 0.85;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(ellipse at 50% 70%, #3b4a52 0%, var(--c-panel-solid) 70%);
+  pointer-events: auto;
+  text-align: center;
+  padding: 16px;
+}
+.loading h1 {
+  margin: 0;
+  color: var(--c-accent);
+  font-size: 2rem;
+}
+.loading p {
+  margin: 0;
+  color: var(--c-ink-dim);
+}
+.loading.error button {
+  margin-block-start: 12px;
+  border: 0;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  border-radius: var(--radius);
+  padding-block: 10px;
+  padding-inline: 18px;
+  min-height: 48px;
+  font-weight: 700;
+}
+.spinner {
+  width: 34px;
+  height: 34px;
+  margin-block-start: 10px;
+  border: 3px solid rgb(255 255 255 / 20%);
+  border-top-color: var(--c-accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-height: 480px) {
+  .hud-stats {
+    inset-block-start: calc(58px + var(--safe-top));
+    font-size: 0.65rem;
+    min-width: 160px;
+  }
+}
+
+.hud-stats {
+  inset-block-start: calc(58px + var(--safe-top));
+}
+
+.speedo {
+  position: absolute;
+  inset-block-end: calc(56px + var(--safe-bottom));
+  inset-inline-end: calc(14px + var(--safe-end));
+  background: var(--c-panel);
+  border-radius: 14px;
+  padding-block: 6px;
+  padding-inline: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.speedo-value {
+  font-size: 2.1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink);
+  min-width: 3ch;
+  text-align: end;
+}
+.speedo-unit {
+  color: var(--c-ink-dim);
+  font-size: 0.8rem;
+}
+.speedo-gear {
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.drive-controls {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(40px + var(--safe-bottom));
+  padding-inline: calc(14px + var(--safe-start)) calc(14px + var(--safe-end));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.steer-pad {
+  pointer-events: auto;
+  touch-action: none;
+  width: min(38vw, 260px);
+  height: 92px;
+  border-radius: 46px;
+  background: rgb(22 30 36 / 55%);
+  border: 2px solid rgb(255 255 255 / 25%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 22px;
+  color: var(--c-ink);
+  font-size: 1.4rem;
+  user-select: none;
+}
+/* Placed by role, not DOM order: gas in the right-thumb corner, brake beside it, handbrake next to the brake. */
+.pedals {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  grid-template-areas:
+    '.         exit  horn'
+    'handbrake brake gas';
+  gap: 8px;
+  align-items: end;
+  pointer-events: none;
+}
+.pedals .exit {
+  grid-area: exit;
+}
+.pedals .horn {
+  grid-area: horn;
+}
+.pedals .handbrake {
+  grid-area: handbrake;
+}
+.pedals .brake {
+  grid-area: brake;
+}
+.pedals .gas {
+  grid-area: gas;
+  min-width: 92px;
+  min-height: 76px;
+}
+.pedal {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  border: 0;
+  border-radius: 14px;
+  min-width: 76px;
+  min-height: 64px;
+  font-weight: 700;
+  color: #fff;
+  background: rgb(22 30 36 / 70%);
+}
+.pedal.small {
+  min-height: 44px;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.pedal.gas {
+  background: rgb(46 125 50 / 85%);
+}
+.pedal.brake {
+  background: rgb(192 57 43 / 85%);
+}
+@media (max-height: 480px) {
+  .hud-stats {
+    display: none;
+  }
+  .speedo {
+    inset-block-end: auto;
+    inset-block-start: calc(8px + var(--safe-top));
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    transform: translateX(-50%);
+  }
+  [dir='rtl'] .speedo {
+    transform: translateX(50%);
+  }
+  .speedo-value {
+    font-size: 1.5rem;
+  }
+  .hud-bottom .controls {
+    display: none;
+  }
+}
+
+/* Minimap (radar) with health above it */
+.radar {
+  position: absolute;
+  inset-inline-start: calc(14px + var(--safe-start));
+  inset-block-end: calc(50px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+.minimap-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.minimap {
+  width: 170px;
+  height: 170px;
+  padding: 0;
+  border: 2px solid rgb(246 241 231 / 55%);
+  border-radius: 50%;
+  background: #182026;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 45%);
+}
+.minimap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.minimap-street {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f6f1e7;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 85%);
+}
+.minimap-street-in {
+  animation: street-in 0.6s ease-out;
+}
+@keyframes street-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .minimap-street-in {
+    animation: none;
+  }
+}
+.minimap-dist {
+  background: var(--c-panel);
+  border-radius: 999px;
+  padding-block: 2px;
+  padding-inline: 10px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: #e3c2ff;
+}
+/* Touch tablets: the touch buttons own the bottom-right corner (physical), so the speedometer rides the top like on phones. */
+@media (pointer: coarse) and (min-height: 481px) {
+  .speedo {
+    inset-block-end: auto;
+    inset-block-start: calc(58px + var(--safe-top));
+  }
+}
+/* Touch tablets too: the radar's bottom corner holds the move stick (LTR) or the pedals (RTL), so it rides the top. */
+@media (pointer: coarse) and (min-height: 481px) {
+  .radar {
+    inset-block-end: auto;
+    inset-block-start: calc(88px + var(--safe-top));
+  }
+}
+@media (max-height: 480px) {
+  .radar {
+    inset-block-end: auto;
+    inset-block-start: calc(88px + var(--safe-top));
+  }
+  .minimap {
+    width: 104px;
+    height: 104px;
+  }
+}
+/* Narrow upright phone: a smaller radar and stats card leave the thumbs' corners clear. */
+@media (max-width: 480px) {
+  .minimap {
+    width: 128px;
+    height: 128px;
+  }
+  .hud-stats {
+    min-width: 0;
+  }
+}
+
+/* Full-screen map */
+.world-map {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: #182026;
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 300px);
+  grid-template-rows: auto 1fr;
+}
+.world-map-canvas {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.world-map-canvas:active {
+  cursor: grabbing;
+}
+.world-map-bar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: calc(10px + var(--safe-top)) 10px;
+  padding-inline: calc(14px + var(--safe-start)) calc(14px + var(--safe-end));
+  background: linear-gradient(to bottom, rgb(14 20 24 / 92%), rgb(14 20 24 / 0%));
+}
+.world-map-bar h2 {
+  margin: 0;
+  color: var(--c-accent);
+  font-size: 1.3rem;
+}
+.world-map-hint {
+  margin: 0;
+  flex: 1;
+  font-size: 0.75rem;
+  color: var(--c-ink-dim);
+}
+.world-map-zoom {
+  display: flex;
+  gap: 4px;
+}
+.world-map button {
+  border: 0;
+  border-radius: 8px;
+  min-height: 38px;
+  min-width: 38px;
+  padding-inline: 12px;
+  background: var(--c-panel);
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.world-map button:hover {
+  background: rgb(60 74 84 / 90%);
+}
+.world-map button.primary,
+.world-map-close {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+}
+.world-map-side {
+  grid-column: 2;
+  grid-row: 2;
+  z-index: 1;
+  align-self: start;
+  max-height: 100%;
+  overflow-y: auto;
+  margin-inline-end: calc(12px + var(--safe-end));
+  margin-block-end: calc(12px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.world-map-card,
+.world-map-places {
+  background: rgb(18 26 31 / 88%);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+/* The picked place's card stays in view while the list under it scrolls (phones). */
+.world-map-card {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgb(18 26 31 / 97%);
+}
+.world-map-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.world-map-card p {
+  margin-block: 2px 8px;
+  color: var(--c-ink-dim);
+  font-size: 0.8rem;
+}
+.world-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.world-map-list-title {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--c-ink-dim);
+  text-shadow: 0 1px 2px #000;
+}
+.world-map-places {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.world-map-places button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+  background: transparent;
+  min-height: 34px;
+}
+.world-map-places .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 2px rgb(10 14 18 / 80%);
+}
+.world-map-places .dot.landmark {
+  width: 11px;
+  height: 11px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px #fff;
+}
+.world-map-places button[aria-current='true'] {
+  background: rgb(226 165 58 / 22%);
+}
+.world-map-tabs {
+  display: flex;
+  gap: 4px;
+}
+.world-map-tabs button {
+  flex: 1;
+  background: rgb(18 26 31 / 88%);
+  color: var(--c-ink-dim);
+}
+.world-map-tabs button[aria-selected='true'] {
+  background: var(--c-panel);
+  color: var(--c-ink);
+  box-shadow: inset 0 -3px 0 var(--c-accent);
+  font-weight: 700;
+}
+.world-map button:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 1px;
+}
+.world-map-failed {
+  position: absolute;
+  inset-inline: 0;
+  top: 45%;
+  text-align: center;
+  color: var(--c-ink-dim);
+}
+@media (max-height: 480px), (max-width: 700px) {
+  .world-map {
+    grid-template-columns: 1fr minmax(170px, 210px);
+  }
+  .world-map-hint {
+    display: none;
+  }
+  .world-map-bar h2 {
+    font-size: 1rem;
+  }
+  .world-map button {
+    min-height: 34px;
+    min-width: 34px;
+    padding-inline: 8px;
+    font-size: 0.8rem;
+  }
+  .world-map-places button {
+    min-height: 30px;
+  }
+  .world-map-tabs button {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-inline: 4px;
+    font-size: 0.75rem;
+  }
+}
+/* Upright phone (G07): the places list becomes a bottom sheet, so the map keeps the width it needs. */
+@media (orientation: portrait) and (max-width: 480px) {
+  .world-map {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+  .world-map-side {
+    grid-column: 1;
+    grid-row: 3;
+    max-height: 40vh;
+    margin-inline: calc(12px + var(--safe-start)) calc(12px + var(--safe-end));
+  }
+  .world-map button,
+  .world-map-places button {
+    min-height: 44px;
+  }
+  /* The sheet covers the bottom: the map data credit goes under the header instead. */
+  .world-map .world-map-attribution {
+    inset-block-end: auto;
+    inset-block-start: calc(58px + var(--safe-top));
+  }
+}
+
+/* Fast-travel cover: dark immediately, fades out on arrival. */
+.travel-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(ellipse at 50% 60%, #26333b 0%, #0d1317 75%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.6s ease,
+    visibility 0s linear 0.6s;
+  pointer-events: none;
+}
+.travel-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+  pointer-events: auto;
+}
+.travel-title {
+  margin: 0;
+  color: var(--c-ink-dim);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+.travel-dest {
+  margin: 0;
+  color: var(--c-accent);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.travel-bar {
+  width: min(320px, 70vw);
+  height: 4px;
+  margin-block-start: 10px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 15%);
+  overflow: hidden;
+}
+.travel-bar div {
+  height: 100%;
+  background: var(--c-accent);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+[dir='rtl'] .travel-bar div {
+  transform-origin: right center;
+}
+.world-map-attribution {
+  position: absolute;
+  inset-block-end: calc(6px + var(--safe-bottom));
+  inset-inline-start: calc(12px + var(--safe-start));
+  margin: 0;
+  padding-block: 3px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  background: rgb(14 20 24 / 75%);
+  color: var(--c-ink-dim);
+  font-size: 0.68rem;
+  pointer-events: none;
+}
+
+/* Combat HUD */
+.health-bars {
+  display: grid;
+  gap: 3px;
+}
+.health-bars .bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(10 14 18 / 70%);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 12%);
+}
+.health-bars .bar {
+  position: relative;
+}
+.health-bars .bar div {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+}
+[dir='rtl'] .health-bars .bar div {
+  transform-origin: right center;
+}
+.health-bars .bar .fill {
+  transition: transform 0.25s ease;
+}
+.health-bars .bar .trail {
+  background: rgb(255 214 150 / 85%);
+  transition: transform 0.45s ease 0.6s;
+}
+.health-bars .health .fill {
+  background: linear-gradient(90deg, #4caf50, #8bd36a);
+}
+.health-bars .armor div {
+  background: linear-gradient(90deg, #3b82c4, #7cb8ea);
+}
+[dir='rtl'] .health-bars .health .fill {
+  background: linear-gradient(270deg, #4caf50, #8bd36a);
+}
+
+/* Heat gauge: beacon, five-segment bar amber to pomegranate, level number */
+.heat-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  background: var(--c-panel);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
+}
+.heat-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: #e8962e;
+}
+.heat-icon .rays {
+  fill: none;
+  stroke: #e8962e;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.heat-body {
+  display: grid;
+  gap: 3px;
+  min-width: 96px;
+}
+.heat-label {
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--c-ink-dim);
+}
+.heat-bar {
+  display: flex;
+  gap: 2px;
+}
+.heat-bar i {
+  flex: 1;
+  height: 6px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 14%);
+}
+.heat-bar i.on:nth-child(1) {
+  background: var(--heat-1, #f0b429);
+}
+.heat-bar i.on:nth-child(2) {
+  background: var(--heat-2, #eb9a2a);
+}
+.heat-bar i.on:nth-child(3) {
+  background: var(--heat-3, #e2742e);
+}
+.heat-bar i.on:nth-child(4) {
+  background: var(--heat-4, #dc5239);
+}
+.heat-bar i.on:nth-child(5) {
+  background: var(--heat-5, #d8343f); /* pomegranate red */
+}
+.heat-level {
+  min-width: 1ch;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+/* Escape timer while searching: a dashed rim along the meter's foot that empties (shape, not colour alone). */
+.heat-meter {
+  position: relative;
+}
+.heat-escape {
+  position: absolute;
+  inset-inline: 14px;
+  inset-block-end: -5px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 12%);
+  overflow: hidden;
+}
+.heat-escape i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #f6f1e7 0 6px, transparent 6px 9px);
+  transition: inline-size 0.2s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heat-escape i {
+    transition: none;
+  }
+}
+.heat-meter.pop {
+  animation: heat-pop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.heat-meter.searching .heat-bar {
+  animation: heat-pulse 2.4s ease-in-out infinite;
+}
+@keyframes heat-pop {
+  0% {
+    transform: scale(0.88);
+    box-shadow: 0 0 0 0 rgb(216 52 63 / 80%);
+  }
+  55% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 8px rgb(216 52 63 / 0%);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes heat-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.heat-lost {
+  padding-block: 4px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: var(--c-panel);
+  color: #9fd8c0;
+  font-size: 0.8rem;
+  animation: heat-lost-in 0.4s ease-out;
+}
+@keyframes heat-lost-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Low health vignette (CSS only) */
+.low-health {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgb(170 20 32 / 40%) 100%);
+  animation: low-health-pulse 1.8s ease-in-out infinite;
+}
+.low-health.l2 {
+  background: radial-gradient(ellipse at 50% 50%, transparent 42%, rgb(170 20 32 / 65%) 100%);
+  animation-duration: 0.95s;
+}
+@keyframes low-health-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Cash change pop */
+.status-main .cash {
+  position: relative;
+}
+.cash-pop {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(100% + 10px);
+  white-space: nowrap;
+  font-size: 0.9rem;
+  pointer-events: none;
+  animation: cash-pop 1.4s ease-out forwards;
+}
+.cash-pop.up {
+  color: #8bd36a;
+}
+.cash-pop.down {
+  color: #ff7a82;
+}
+@keyframes cash-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heat-meter.pop,
+  .heat-meter.searching .heat-bar,
+  .heat-lost,
+  .low-health,
+  .cash-pop {
+    animation: none;
+  }
+  .cash-pop {
+    animation: cash-pop-static 1.4s steps(1, end) forwards;
+  }
+  .health-bars .bar .trail {
+    transition: none;
+  }
+}
+@keyframes cash-pop-static {
+  to {
+    opacity: 0;
+  }
+}
+.weapon-panel {
+  position: absolute;
+  inset-block-end: calc(56px + var(--safe-bottom));
+  inset-inline-end: calc(14px + var(--safe-end));
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  padding-block: 6px;
+  padding-inline: 14px;
+  border-radius: 14px;
+  background: var(--c-panel);
+  min-width: 150px;
+}
+.weapon-panel .cash {
+  color: #8bd36a;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.weapon-panel .weapon-name {
+  color: var(--c-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.weapon-panel .ammo {
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink-dim);
+}
+.weapon-panel .ammo b {
+  font-size: 1.6rem;
+  color: var(--c-ink);
+}
+/* Same on touch tablets: the weapon panel rides the top, clear of the touch buttons. */
+@media (pointer: coarse) and (min-height: 481px) {
+  .weapon-panel {
+    inset-block-end: auto;
+    inset-block-start: calc(58px + var(--safe-top));
+  }
+}
+.reload-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 15%);
+  overflow: hidden;
+}
+.reload-bar span {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+  transform-origin: left center;
+}
+[dir='rtl'] .reload-bar span {
+  transform-origin: right center;
+}
+.crosshair-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* Centre dot (also gives the element a box). */
+  width: 2px;
+  height: 2px;
+  margin: -1px 0 0 -1px;
+  background: rgb(255 255 255 / 85%);
+}
+.crosshair i {
+  position: absolute;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 0 2px rgb(0 0 0 / 80%);
+  transition: transform 0.08s linear;
+}
+.crosshair .t,
+.crosshair .b {
+  width: 2px;
+  height: 8px;
+  left: -1px;
+}
+.crosshair .l,
+.crosshair .r {
+  width: 8px;
+  height: 2px;
+  top: -1px;
+}
+.crosshair .t {
+  top: calc(-8px - var(--gap));
+}
+.crosshair .b {
+  top: var(--gap);
+}
+.crosshair .l {
+  left: calc(-8px - var(--gap));
+}
+.crosshair .r {
+  left: var(--gap);
+}
+.crosshair.hip {
+  opacity: 0.55;
+}
+.crosshair.hip i {
+  box-shadow: 0 0 1px rgb(0 0 0 / 70%);
+}
+.crosshair.dot {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 2px rgb(0 0 0 / 80%);
+}
+.weapon-keys {
+  font-size: 0.72rem;
+  color: var(--c-ink-dim);
+}
+.hit-marker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background:
+    linear-gradient(45deg, transparent 44%, #fff 44%, #fff 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #fff 44%, #fff 56%, transparent 56%);
+  -webkit-mask: radial-gradient(circle, transparent 4px, #000 5px);
+  mask: radial-gradient(circle, transparent 4px, #000 5px);
+}
+.damage-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(190 30 40 / 55%) 100%);
+  animation: damage-fade 0.6s ease-out forwards;
+}
+.damage-flash::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40vmin;
+  height: 40vmin;
+  margin: -20vmin 0 0 -20vmin;
+  border-radius: 50%;
+  border-top: 6px solid rgb(230 50 60 / 85%);
+  transform: rotate(var(--bearing));
+}
+@keyframes damage-fade {
+  to {
+    opacity: 0;
+  }
+}
+.action-prompt {
+  position: absolute;
+  inset-block-end: calc(96px + var(--safe-bottom));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+[dir='rtl'] .action-prompt {
+  transform: translateX(50%);
+}
+/* Upright touch tablets: the centred prompt is wide enough to reach the Crouch button, so it rises above the button block and the move hint. */
+@media (pointer: coarse) and (orientation: portrait) and (min-height: 481px) {
+  .action-prompt {
+    inset-block-end: calc(250px + var(--safe-bottom));
+  }
+}
+.action-prompt span {
+  background: var(--c-panel);
+  border-radius: var(--radius);
+  padding-block: 5px;
+  padding-inline: 12px;
+  font-size: 0.85rem;
+}
+.action-prompt kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding-inline: 4px;
+  border-radius: 4px;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+  font-family: inherit;
+  text-align: center;
+}
+.action-prompt .zone {
+  color: #b6e3c4;
+}
+.knocked-out {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(ellipse at 50% 50%, rgb(20 10 12 / 35%), rgb(20 6 8 / 85%));
+  animation: ko-in 1.2s ease-out;
+}
+@keyframes ko-in {
+  from {
+    opacity: 0;
+  }
+}
+.ko-title {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #f0d8c8;
+}
+.ko-sub {
+  margin: 0;
+  color: var(--c-ink-dim);
+}
+.foot-controls {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(40px + var(--safe-bottom));
+  padding-inline: calc(14px + var(--safe-start)) calc(14px + var(--safe-end));
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+/* Placed by role, not DOM order: fire in the right-thumb corner, aim beside it, jump just above. */
+.foot-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  grid-template-areas:
+    'enter  enter  enter'
+    'weapon reload jump'
+    'crouch sprint fire'
+    'aim    aim    fire';
+  gap: 8px;
+  align-items: end;
+}
+.foot-buttons .enter {
+  grid-area: enter;
+}
+.foot-buttons .weapon {
+  grid-area: weapon;
+}
+.foot-buttons .reload {
+  grid-area: reload;
+}
+.foot-buttons .jump {
+  grid-area: jump;
+}
+.foot-buttons .crouch {
+  grid-area: crouch;
+}
+.foot-buttons .sprint {
+  grid-area: sprint;
+}
+.foot-buttons .aim {
+  grid-area: aim;
+  min-height: 52px;
+}
+.foot-buttons .fire {
+  grid-area: fire;
+  place-self: end center;
+}
+.foot-buttons button {
+  pointer-events: auto;
+  touch-action: none;
+}
+/* Floating move stick (left half, physical): idle ring in the corner, then centred on the thumb. */
+.move-stick {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.move-stick-base {
+  position: absolute;
+  left: calc(70px + var(--safe-left));
+  bottom: calc(90px + var(--safe-bottom));
+  width: 110px;
+  height: 110px;
+  border: 2px solid rgb(246 241 231 / 55%);
+  border-radius: 50%;
+  background: rgb(22 30 36 / 25%);
+  opacity: 0.35;
+}
+.move-stick-base.active {
+  bottom: auto;
+  opacity: 0.85;
+}
+/* Pushed past the rim: sprinting. */
+.move-stick-base.sprint {
+  border-color: var(--c-accent);
+}
+.move-stick-knob {
+  position: absolute;
+  inset-block-start: calc(50% - 24px);
+  inset-inline-start: calc(50% - 24px);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgb(246 241 231 / 70%);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 40%);
+}
+.move-stick-hint {
+  position: absolute;
+  left: calc(164px + var(--safe-left));
+  bottom: calc(205px + var(--safe-bottom));
+  width: min(200px, calc(100vw - 180px));
+  margin: 0;
+  padding-block: 4px;
+  padding-inline: 10px;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  font-size: 0.75rem;
+  text-align: center;
+}
+.move-stick-hint[hidden] {
+  display: none;
+}
+.pedal.fire {
+  background: rgb(192 57 43 / 85%);
+  min-width: 84px;
+  min-height: 84px;
+  border-radius: 50%;
+}
+.pedal.aim.on {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+.pedal.enter {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+}
+@media (max-height: 480px) {
+  /* Under the icon bar, above the touch buttons (the top centre belongs to heat and objectives). */
+  .weapon-panel {
+    inset-block-end: auto;
+    inset-block-start: calc(58px + var(--safe-top));
+    min-width: 0;
+    grid-auto-flow: column;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .weapon-panel .ammo b {
+    font-size: 1.1rem;
+  }
+  .ko-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Compact top bar (icon buttons) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.top-bar {
+  position: absolute;
+  inset-block-start: calc(10px + var(--safe-top));
+  inset-inline-end: calc(12px + var(--safe-end));
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--c-panel);
+}
+.top-bar button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.top-bar button:hover,
+.top-bar button[aria-pressed='true'] {
+  background: rgb(255 255 255 / 12%);
+}
+.top-bar svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+
+/* Settings (pause menu) */
+.settings-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgb(8 12 15 / 62%);
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
+}
+.settings-panel {
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgb(22 30 36 / 96%);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 50%);
+  display: grid;
+  gap: 8px;
+}
+.settings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.settings-head h2 {
+  margin: 0;
+  color: var(--c-accent);
+  font-size: 1.2rem;
+}
+.settings-close,
+.settings-logout,
+.settings-abandon {
+  border: 0;
+  border-radius: 8px;
+  min-height: 36px;
+  padding-inline: 14px;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.settings-logout,
+.settings-abandon {
+  background: rgb(255 255 255 / 12%);
+  color: var(--c-ink);
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 6px;
+  border-block-start: 1px solid rgb(255 255 255 / 8%);
+}
+.settings-label {
+  font-size: 0.85rem;
+  color: var(--c-ink-dim);
+}
+.settings-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings-control input[type='range'] {
+  width: 140px;
+  accent-color: var(--c-accent);
+}
+.settings-name {
+  font-weight: 700;
+}
+.settings-hint {
+  max-width: 220px;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 7%);
+}
+.segmented button {
+  border: 0;
+  border-radius: 7px;
+  min-height: 32px;
+  padding-inline: 10px;
+  background: transparent;
+  color: var(--c-ink);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.segmented button.on {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+}
+.switch {
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  border: 0;
+  border-radius: 13px;
+  background: rgb(255 255 255 / 18%);
+  cursor: pointer;
+}
+.switch span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+.switch.on {
+  background: var(--c-accent);
+}
+.switch.on span {
+  transform: translateX(20px);
+}
+[dir='rtl'] .switch.on span {
+  transform: translateX(-20px);
+}
+.settings-help h3 {
+  margin: 6px 0 2px;
+  font-size: 0.85rem;
+  color: var(--c-ink-dim);
+}
+.settings-help p {
+  margin: 2px 0;
+  font-size: 0.75rem;
+  color: var(--c-ink-dim);
+  line-height: 1.5;
+}
+@media (max-height: 480px) {
+  .top-bar button {
+    width: 34px;
+    height: 34px;
+  }
+  .radar {
+    inset-block-start: calc(10px + var(--safe-top));
+  }
+  .settings-row {
+    padding-block: 3px;
+  }
+}
+
+/* Status (level, XP, cash), top-centre column (heat, objective, toasts), dialogue, door blink */
+.status-chip {
+  position: absolute;
+  inset-block-start: calc(10px + var(--safe-top));
+  inset-inline-start: calc(12px + var(--safe-start));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+  padding-inline: 4px 12px;
+  border-radius: 22px;
+  background: var(--c-panel);
+}
+.level-badge {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+}
+.status-main {
+  display: grid;
+  gap: 3px;
+}
+.status-chip .level-badge.pulse {
+  animation: level-pulse 0.6s ease-out;
+}
+@keyframes level-pulse {
+  40% {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-accent) 35%, transparent);
+  }
+}
+.xp-pop {
+  position: absolute;
+  inset-block-start: calc(100% + 2px);
+  inset-inline-start: 46px;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--c-accent);
+  pointer-events: none;
+  animation: cash-pop 1.4s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-chip .level-badge.pulse {
+    animation: none;
+  }
+  .xp-pop {
+    animation: cash-pop-static 1.4s steps(1, end) forwards;
+  }
+}
+.status-main .cash {
+  color: #8bd36a;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+.xp-bar {
+  display: block;
+  width: 110px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 15%);
+  overflow: hidden;
+}
+.xp-bar span {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+  transform-origin: left center;
+  transition: transform 0.4s ease;
+}
+[dir='rtl'] .xp-bar span {
+  transform-origin: right center;
+}
+.top-center {
+  position: absolute;
+  inset-block-start: calc(10px + var(--safe-top));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: min(460px, 60vw);
+  pointer-events: none;
+}
+[dir='rtl'] .top-center {
+  transform: translateX(50%);
+}
+.objective {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding-block: 6px;
+  padding-inline: 14px;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  text-align: center;
+}
+.objective-title {
+  font-size: 0.7rem;
+  color: var(--c-accent);
+  font-weight: 700;
+}
+.objective-text {
+  font-size: 0.9rem;
+}
+.objective-carry {
+  font-size: 0.72rem;
+  color: var(--c-ink-dim);
+}
+.objective-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.objective.urgent .objective-timer {
+  color: #ff8a80;
+}
+.objective-chapter {
+  color: var(--c-ink-dim);
+}
+/* The banner itself lets clicks through to the game; only its Skip button takes them. */
+.objective-skip {
+  pointer-events: auto;
+  margin-block-start: 2px;
+  min-height: 26px;
+  padding-inline: 10px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-ink-dim);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.objective-skip:hover,
+.objective-skip:focus-visible {
+  color: var(--c-ink);
+  border-color: rgb(255 255 255 / 45%);
+}
+.dialogue-skip {
+  background: var(--c-panel);
+}
+.objective-skip.confirm {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+.objective-enemies {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ff8a80;
+}
+/* Failed mission: retry from the last checkpoint (clickable even with the pointer free). */
+.retry-banner {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding-block: 6px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: rgb(60 22 22 / 88%);
+  box-shadow: 0 0 0 2px rgb(220 70 70 / 60%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.retry-title {
+  font-size: 0.72rem;
+  color: var(--c-ink-dim);
+}
+.retry-action {
+  font-weight: 700;
+}
+/* Story chapter title card: centred, fades in and out on its own. */
+.chapter-card {
+  position: absolute;
+  inset-block-start: 30%;
+  inset-inline: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 70%);
+  animation: chapter-card 4.6s ease-in-out forwards;
+}
+.chapter-story {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--c-accent);
+  text-transform: uppercase;
+}
+.chapter-number {
+  font-size: 1rem;
+  color: var(--c-ink-dim);
+}
+.chapter-title {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 700;
+}
+/* Short landscape phones: below the objective banner (which steps aside while the card is up), above the dialogue. */
+@media (max-height: 520px) {
+  .chapter-card {
+    inset-block-start: calc(84px + var(--safe-top));
+  }
+  .hud:has(.chapter-card) .objective {
+    visibility: hidden;
+  }
+  .chapter-title {
+    font-size: 1.4rem;
+  }
+}
+@keyframes chapter-card {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  12%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.toast {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding-block: 8px;
+  padding-inline: 18px;
+  border-radius: 12px;
+  background: rgb(22 30 36 / 92%);
+  box-shadow: 0 0 0 2px rgb(226 165 58 / 50%);
+  animation: toast-in 0.35s ease-out;
+}
+.toast.failed {
+  box-shadow: 0 0 0 2px rgb(220 70 70 / 60%);
+}
+.toast.abandoned,
+.toast.skipped,
+.toast.flyBlocked {
+  box-shadow: 0 0 0 2px rgb(150 160 170 / 55%);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.toast-kind {
+  font-size: 0.72rem;
+  color: var(--c-ink-dim);
+}
+.toast-title {
+  font-weight: 700;
+  color: var(--c-accent);
+}
+.toast-reward {
+  color: #8bd36a;
+  font-variant-numeric: tabular-nums;
+}
+.toast-level {
+  font-weight: 700;
+}
+.dialogue {
+  position: absolute;
+  inset-block-end: calc(70px + var(--safe-bottom));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  width: min(620px, 88vw);
+  display: grid;
+  gap: 4px;
+  padding-block: 10px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(14 20 24 / 88%);
+  color: var(--c-ink);
+  text-align: start;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 40%);
+}
+[dir='rtl'] .dialogue {
+  transform: translateX(50%);
+}
+.dialogue-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.dialogue[data-remote='true'] {
+  border-inline-start: 3px solid var(--c-accent);
+}
+.dialogue-phone {
+  flex: none;
+}
+.dialogue-call {
+  color: var(--c-ink-dim);
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+.dialogue-text {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.dialogue-next {
+  justify-self: end;
+  font-size: 0.7rem;
+  color: var(--c-ink-dim);
+}
+.blink {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  animation: blink-out 0.5s ease-in forwards;
+}
+@keyframes blink-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (max-height: 480px) {
+  .status-chip {
+    inset-block-start: auto;
+    inset-block-end: calc(8px + var(--safe-bottom));
+    inset-inline-start: 50%;
+    transform: translateX(-50%) scale(0.9);
+  }
+  [dir='rtl'] .status-chip {
+    transform: translateX(50%) scale(0.9);
+  }
+  .top-center {
+    width: min(360px, 46vw);
+  }
+  .objective-text {
+    font-size: 0.78rem;
+  }
+  /* Left of the touch buttons (always on the physical right), never over them. */
+  .dialogue,
+  [dir='rtl'] .dialogue {
+    inset-block-end: calc(46px + var(--safe-bottom));
+    inset-inline: auto;
+    left: calc(14px + var(--safe-left));
+    width: calc(100% - 300px - var(--safe-left) - var(--safe-right));
+    transform: none;
+  }
+  /*
+   * Driving: the steering pad owns the bottom-left corner and the pedals the right, so the box rises above the pad and
+   * starts right of the level / cash chip (which ends at about x 151) so a long line growing upwards never covers it.
+   */
+  .hud[data-mode='drive'] .dialogue {
+    inset-block-end: calc(140px + var(--safe-bottom));
+    left: calc(165px + var(--safe-left));
+    width: calc(100% - 380px - var(--safe-left) - var(--safe-right));
+  }
+  .dialogue-text {
+    font-size: 0.85rem;
+  }
+}
+
+/* Login and character creator */
+.account-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 70%, #3b4a52 0%, var(--c-panel-solid) 70%);
+  pointer-events: auto;
+}
+.account-card {
+  width: min(420px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 16px;
+  background: rgb(22 30 36 / 92%);
+  text-align: center;
+}
+.account-card h1 {
+  margin: 0;
+  color: var(--c-accent);
+}
+.account-card p {
+  margin: 0;
+  color: var(--c-ink-dim);
+}
+.google-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding-inline: 18px;
+  border: 0;
+  border-radius: 23px;
+  background: #fff;
+  color: #1f1f1f;
+  font-weight: 700;
+  cursor: pointer;
+}
+.google-button svg {
+  width: 20px;
+  height: 20px;
+}
+.account-error {
+  color: #ff8a80 !important;
+  font-size: 0.85rem;
+}
+.creator {
+  position: absolute;
+  inset-block: calc(10px + var(--safe-top)) calc(10px + var(--safe-bottom));
+  inset-inline-end: calc(10px + var(--safe-end));
+  width: min(360px, 46vw);
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgb(22 30 36 / 92%);
+  pointer-events: auto;
+}
+.creator h2 {
+  margin: 0;
+  color: var(--c-accent);
+  font-size: 1.15rem;
+}
+.creator-field {
+  display: grid;
+  gap: 5px;
+}
+.creator-field > span {
+  font-size: 0.8rem;
+  color: var(--c-ink-dim);
+}
+.creator-field input {
+  min-height: 38px;
+  padding-inline: 10px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 6%);
+  color: var(--c-ink);
+  font: inherit;
+}
+.outfit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+.outfit-grid button,
+.creator-actions button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 8%);
+  color: var(--c-ink);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.outfit-grid button.on {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.swatches button {
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.swatches button.on {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-accent);
+}
+.creator-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+/* When the panel scrolls (phones, short laptop windows) the actions row stays in view on a solid strip. */
+.creator-actions {
+  position: sticky;
+  bottom: -14px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 6px;
+  margin-top: 4px;
+  padding-block: 10px;
+  background: rgb(22 30 36 / 96%);
+}
+.creator-actions .primary {
+  min-height: 42px;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.creator-actions .primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Phones in landscape: a wider creator panel so the colour swatches take one row each. */
+@media (max-height: 500px) {
+  .creator {
+    width: min(520px, 58vw);
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    justify-items: center;
+  }
+}
+
+/*
+ * Short landscape screens (phones): the top centre belongs to heat and objectives and the bottom edge to the touch
+ * controls and the map credits, so the speedometer sits under the icon bar and the level / cash chip under the radar.
+ */
+@media (max-height: 480px) {
+  .speedo,
+  [dir='rtl'] .speedo {
+    inset-block-start: calc(58px + var(--safe-top));
+    inset-block-end: auto;
+    inset-inline-start: auto;
+    inset-inline-end: calc(14px + var(--safe-end));
+    transform: none;
+    padding-block: 3px;
+    padding-inline: 12px;
+  }
+  /* The touch buttons are always on the physical right, so the chip goes to the physical left in both directions. */
+  .status-chip,
+  [dir='rtl'] .status-chip {
+    inset-block-start: calc(172px + var(--safe-top));
+    inset-block-end: auto;
+    inset-inline-start: auto;
+    left: calc(8px + var(--safe-left));
+    right: auto;
+    transform: scale(0.85);
+    transform-origin: top left;
+  }
+}
+
+.settings-abandon.confirm {
+  background: #8a2a2a;
+  color: #fff;
+}
+
+/* Pause menu tabs, mission card and key table */
+.settings-panel {
+  grid-template-rows: auto auto minmax(0, 1fr);
+  overflow: hidden;
+}
+.pause-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 7%);
+}
+.pause-tabs button {
+  flex: 1 1 0;
+  min-height: 38px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--c-ink);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.pause-tabs button.on {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+}
+.pause-body {
+  min-height: 0;
+  max-height: min(60vh, 440px);
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-inline-end: 2px;
+}
+.pause-mission {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 7%);
+}
+.pause-mission-title {
+  color: var(--c-accent);
+}
+.pause-mission-text {
+  font-size: 0.85rem;
+  color: var(--c-ink-dim);
+}
+.pause-mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.keys-group h3 {
+  margin: 8px 0 2px;
+  font-size: 0.85rem;
+  color: var(--c-accent);
+}
+.keys-table {
+  margin: 0;
+  display: grid;
+}
+.keys-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 40%) 1fr;
+  align-items: center;
+  gap: 10px;
+  padding-block: 3px;
+  border-block-start: 1px solid rgb(255 255 255 / 8%);
+}
+.keys-row dt,
+.keys-row dd {
+  margin: 0;
+}
+.keys-row dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.keys-rebind {
+  margin-inline-start: auto;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+}
+.keys-rebind[aria-pressed='true'] {
+  outline: 2px solid var(--c-accent);
+}
+.keys-conflict {
+  flex-basis: 100%;
+  color: var(--c-accent);
+  font-size: 0.8rem;
+}
+.pad-glyph {
+  border-radius: 999px;
+}
+.keys-row dd,
+.touch-list li {
+  font-size: 0.85rem;
+  color: var(--c-ink-dim);
+}
+.touch-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 4px;
+}
+.keycaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.keycaps kbd {
+  min-width: 26px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-block-end-width: 2px;
+  background: rgb(255 255 255 / 10%);
+  font: 700 0.78rem/1.4 inherit;
+  text-align: center;
+}
+.pause-tabs button:focus-visible,
+.settings-close:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+@media (max-height: 430px) {
+  .settings-backdrop {
+    padding: 6px;
+  }
+  .settings-panel {
+    height: 100%;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .settings-head h2 {
+    font-size: 1.05rem;
+  }
+  .pause-tabs button {
+    min-height: 32px;
+    font-size: 0.82rem;
+  }
+  .pause-body {
+    max-height: none;
+  }
+  .keys-row {
+    padding-block: 1px;
+  }
+}
+
+.top-bar button.blocked {
+  opacity: 0.45;
+}
+
+/* One-time phone graphics prompt (settings.phoneGraphics) */
+.gfx-prompt {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: rgb(22 30 36 / 94%);
+  color: var(--c-ink);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 50%);
+  z-index: 30;
+}
+[dir='rtl'] .gfx-prompt {
+  transform: translate(50%, -50%);
+}
+.gfx-prompt h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.gfx-prompt p {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: var(--c-ink-dim);
+}
+.gfx-prompt-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.gfx-prompt-actions button {
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: rgb(60 74 84 / 90%);
+  color: var(--c-ink);
+  font: inherit;
+}
+.gfx-prompt-actions .primary {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+}
+
+/* Weapon wheel: a limestone dial over a dimmed street, the pointed weapon lit in Slemani sunlight. */
+.weapon-wheel {
+  --wheel: min(380px, 88vmin);
+  --slot: clamp(64px, calc(var(--wheel) * 0.25), 92px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  background: radial-gradient(circle, rgb(10 16 20 / 30%) 0, rgb(10 16 20 / 62%) 75%);
+  animation: wheel-in 120ms ease-out;
+}
+.wheel-dial {
+  position: relative;
+  width: var(--wheel);
+  height: var(--wheel);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 31%, rgb(233 225 208 / 16%) 31.5% 32.5%, transparent 33%), rgb(18 27 34 / 82%);
+  box-shadow:
+    inset 0 0 0 2px rgb(233 225 208 / 22%),
+    0 10px 40px rgb(0 0 0 / 45%);
+}
+.wheel-ring {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wheel-ring li {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--slot);
+  height: var(--slot);
+  margin: calc(var(--slot) / -2);
+  transform: rotate(var(--turn)) translateY(calc(var(--wheel) / -2 + var(--slot) / 2 + 8px))
+    rotate(calc(var(--turn) * -1));
+}
+.wheel-slot {
+  pointer-events: auto;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(233 225 208 / 8%);
+  color: var(--c-ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 90ms,
+    transform 90ms;
+}
+.wheel-slot:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.wheel-icon {
+  width: 70%;
+  height: auto;
+  fill: currentcolor;
+  stroke: rgb(18 27 34 / 80%);
+  stroke-width: 0.8;
+}
+.wheel-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.wheel-ammo {
+  font-size: 0.65rem;
+  color: var(--c-ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+.wheel-slot.current {
+  box-shadow: inset 0 0 0 2px var(--c-accent);
+}
+.wheel-slot.selected {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  transform: scale(1.08);
+}
+.wheel-slot.selected .wheel-ammo {
+  color: var(--c-accent-ink);
+}
+.wheel-slot.off {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.wheel-slot.off.selected {
+  background: rgb(233 225 208 / 25%);
+  color: var(--c-ink);
+}
+.wheel-needle {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 6px;
+  height: calc(var(--wheel) * 0.07);
+  margin-block-start: calc(var(--wheel) * -0.035);
+  margin-inline-start: -3px;
+  border-radius: 3px;
+  background: var(--c-accent);
+  /* A tick on the inner ring pointing at the chosen weapon, clear of the centre text. */
+  transform: rotate(var(--turn)) translateY(calc(var(--wheel) * -0.23));
+}
+.wheel-centre {
+  position: absolute;
+  inset: 34%;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 2px;
+  font-size: 0.7rem;
+  color: var(--c-ink-dim);
+}
+.wheel-centre b {
+  font-size: 0.95rem;
+  color: var(--c-ink);
+}
+.wheel-hint {
+  margin: 0;
+  max-width: min(92vw, 420px);
+  padding-block: 4px;
+  padding-inline: 10px;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  font-size: 0.75rem;
+  text-align: center;
+}
+@keyframes wheel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@media (max-height: 480px) {
+  .weapon-wheel {
+    --wheel: min(330px, 80vmin);
+  }
+  .wheel-hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weapon-wheel {
+    animation: none;
+  }
+  .wheel-slot {
+    transition: none;
+  }
+  .wheel-slot.selected {
+    transform: none;
+  }
+}
+
+/* Upright phone (G07): menus are used upright, so their controls get full 48 px touch targets. */
+@media (pointer: coarse) and (orientation: portrait) {
+  .settings-close,
+  .settings-logout,
+  .settings-abandon,
+  .segmented button,
+  .pause-tabs button {
+    min-height: 48px;
+  }
+  .settings-panel input[type='range'] {
+    min-height: 48px;
+  }
+  /* The switch keeps its look; an invisible margin around it takes the tap. */
+  .switch {
+    position: relative;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    inset: -11px -1px;
+  }
+}
+
+/*
+ * Left-handed touch play (G19, `html[data-hand='left']`): the move half and the stick go right, the buttons left, each
+ * button group mirrored so the main action sits under the left thumb. The chip and the dialogue box, kept clear of
+ * the buttons on the left above, move to the right.
+ */
+@media (pointer: coarse) {
+  html[data-hand='left'] .foot-controls {
+    justify-content: flex-start;
+  }
+  html[data-hand='left'] .foot-buttons {
+    grid-template-areas:
+      'enter enter  enter'
+      'jump  reload weapon'
+      'fire  sprint crouch'
+      'fire  aim    aim';
+  }
+  html[data-hand='left'] .drive-controls {
+    flex-direction: row-reverse;
+  }
+  html[data-hand='left'] .pedals {
+    grid-template-areas:
+      'horn exit  .'
+      'gas  brake handbrake';
+  }
+  html[data-hand='left'] .move-stick-base {
+    left: auto;
+    right: calc(70px + var(--safe-right));
+  }
+  html[data-hand='left'] .move-stick-base.active {
+    right: auto;
+  }
+  /* The hint names the sides the default way round; the player who swapped them knows. */
+  html[data-hand='left'] .move-stick-hint {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (max-height: 480px) {
+  html[data-hand='left'] .status-chip,
+  html[data-hand='left'][dir='rtl'] .status-chip {
+    left: auto;
+    right: calc(8px + var(--safe-right));
+    transform-origin: top right;
+  }
+  html[data-hand='left'] .dialogue,
+  html[data-hand='left'][dir='rtl'] .dialogue {
+    left: auto;
+    right: calc(14px + var(--safe-right));
+  }
+  html[data-hand='left'] .hud[data-mode='drive'] .dialogue {
+    left: auto;
+    right: calc(165px + var(--safe-right));
+  }
+}
+
+/*
+ * Small landscape phones (667x375): the centred prompt ("Weapons away...") sat behind the Crouch / Run buttons, and the
+ * map credit under the Aim / Punch buttons. The prompt rises above the button block; the credit moves to the stick side.
+ */
+@media (pointer: coarse) and (max-width: 760px) and (max-height: 480px) {
+  .action-prompt {
+    inset-block-end: calc(204px + var(--safe-bottom));
+  }
+  /* The credit is `dir="ltr"` (English text), so its inline start is always the physical left, in RTL too. */
+  .attribution {
+    margin-inline-start: 0 !important;
+    margin-inline-end: auto !important;
+    max-width: 38%;
+  }
+  html[data-hand='left'] .attribution {
+    margin-inline-start: auto !important;
+    margin-inline-end: 0 !important;
+  }
+}
+
+/* Larger text (G19, `html[data-text='large']`): dialogue and objectives, the lines a player has to read in motion. */
+html[data-text='large'] .dialogue-text,
+html[data-text='large'] .objective-text {
+  font-size: 1.15rem;
+}
+html[data-text='large'] .objective-title {
+  font-size: 0.85rem;
+}
+html[data-text='large'] .dialogue-name {
+  font-size: 1rem;
+}
+@media (max-height: 480px) {
+  html[data-text='large'] .dialogue-text,
+  html[data-text='large'] .objective-text {
+    font-size: 1rem;
+  }
+}
+
+/*
+ * Accessibility. Text size (`--ui-scale`, 0.9–1.5) scales the root font, so every rem-sized panel and the HUD follow;
+ * phones cap it at 120 % so the 375 px layouts still fit.
+ */
+html {
+  font-size: calc(100% * var(--ui-scale, 1));
+}
+@media (max-width: 480px), (max-height: 480px) {
+  html {
+    font-size: calc(100% * min(var(--ui-scale, 1), 1.2));
+  }
+}
+/* High contrast: a hard outline-like shadow on HUD text and near-opaque backplates. */
+html[data-contrast='high'] {
+  --c-panel: rgb(8 12 15 / 92%);
+}
+html[data-contrast='high'] .hud,
+html[data-contrast='high'] .bark-bubble {
+  text-shadow:
+    0 0 2px #000,
+    0 1px 2px #000,
+    0 0 6px rgb(0 0 0 / 90%);
+}
+/* Captions: barks hide when off (story dialogue keeps its text); the size covers barks and dialogue. */
+html[data-subs='off'] .bark-bubble {
+  display: none;
+}
+html[data-sub-size='small'] .dialogue-text,
+html[data-sub-size='small'] .bark-bubble {
+  font-size: 0.85rem;
+}
+html[data-sub-size='large'] .dialogue-text,
+html[data-sub-size='large'] .bark-bubble {
+  font-size: 1.25rem;
+}
+/* Reduce flashing: looping HUD pulses stand still. */
+html[data-flash='reduce'] .heat-meter.searching .heat-bar,
+html[data-flash='reduce'] .heat-meter,
+html[data-flash='reduce'] .low-health {
+  animation: none;
+}
+
+/* Narrow screens and tablets: centred, it ran under the top bar (follow chip included); it sits between the radar and the top bar instead. */
+@media (max-width: 1100px) {
+  .top-center,
+  [dir='rtl'] .top-center {
+    /* The status chip owns the top start corner (~180 px); landscape phones move it to the bottom. */
+    inset-inline-start: calc(190px + var(--safe-start));
+    inset-inline-end: calc(318px + var(--safe-end));
+    width: auto;
+    transform: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 1100px) and (max-height: 480px) {
+  .top-center,
+  [dir='rtl'] .top-center {
+    inset-inline-start: calc(132px + var(--safe-start));
+  }
+}

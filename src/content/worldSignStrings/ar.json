@@ -1,0 +1,21 @@
+{
+  "worldSigns": {
+    "trade": {
+      "bakery": "مخبز",
+      "teahouse": "مقهى",
+      "pharmacy": "صيدلية",
+      "shop": "متجر",
+      "barber": "حلاق",
+      "jeweller": "صائغ",
+      "mobile": "هواتف نقالة",
+      "clothing": "ملابس",
+      "tailor": "خياط"
+    },
+    "ad": {
+      "tea": "اشرب الشاي مع أصدقائك",
+      "tourism": "السليمانية ترحّب بكم",
+      "goyzha": "اصعد إلى جبل گويژة"
+    },
+    "plateRegion": "السليمانية"
+  }
+}

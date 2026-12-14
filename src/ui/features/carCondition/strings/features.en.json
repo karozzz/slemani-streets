@@ -1,0 +1,10 @@
+{
+  "carCondition": {
+    "gauge": "Car condition {{n}} %",
+    "failing": "Engine failing",
+    "dead": "The car is done",
+    "patchPrompt": "Patch it up",
+    "patching": "Patching it up…",
+    "patched": "Patched. Find a workshop."
+  }
+}

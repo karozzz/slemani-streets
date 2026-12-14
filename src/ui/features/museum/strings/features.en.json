@@ -1,0 +1,9 @@
+{
+  "museum": {
+    "read": "Read the plaque",
+    "firstVisit": "Welcome to the Textile House. +{{xp}} XP",
+    "plaque1": "Kurdish kilims are flat-woven on simple looms, often by women at home, and each region keeps its own patterns.",
+    "plaque2": "Most motifs are abstract and geometric: diamonds, stepped lozenges and borders, passed from mother to daughter.",
+    "plaque3": "Wool was dyed with plants: madder root for red, indigo for blue and local plants for yellow."
+  }
+}

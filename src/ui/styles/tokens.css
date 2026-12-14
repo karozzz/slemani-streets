@@ -1,0 +1,94 @@
+:root {
+  --font-ui: 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --c-ink: #f6f1e7;
+  --c-ink-dim: #d8cfbf;
+  --c-panel: rgb(22 30 36 / 72%);
+  --c-panel-solid: #1d2a33;
+  --c-accent: #e2a53a; /* warm Slemani sunlight */
+  --c-accent-ink: #1d2a33;
+  --c-danger: #c0392b;
+  --radius: 10px;
+  --gap: 8px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Physical insets, for the touch controls that stay on the same side in every language. */
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-start: var(--safe-left);
+  --safe-end: var(--safe-right);
+  color-scheme: dark;
+}
+/* Logical insets follow the writing direction; a `dir='ltr'` island (touch pads) resets them. */
+[dir='ltr'] {
+  --safe-start: var(--safe-left);
+  --safe-end: var(--safe-right);
+}
+[dir='rtl'] {
+  --safe-start: var(--safe-right);
+  --safe-end: var(--safe-left);
+}
+
+/*
+ * Front-door design system (ADR-032). A palette taken from the city: limestone and plaster, Goyzha's green slopes,
+ * the sunset over Azmar, night-blue sky; the flag's red, white, green and sun gold only as small, respectful accents.
+ */
+:root {
+  --fd-night: #0f171d;
+  --fd-night-2: #16222b;
+  --fd-surface: rgb(18 27 34 / 86%);
+  --fd-surface-2: rgb(30 43 52 / 92%);
+  --fd-surface-hover: rgb(44 60 70 / 92%);
+  --fd-line: rgb(233 225 208 / 14%);
+  --fd-line-strong: rgb(233 225 208 / 30%);
+  --fd-limestone: #e9e1d0;
+  --fd-limestone-dim: #b9b1a1;
+  --fd-ink-faint: #8f897d;
+  --fd-mountain: #4f7a5c;
+  --fd-mountain-deep: #2f4d3a;
+  --fd-sunset: #e8874f;
+  --fd-sun: #f2b33d;
+  --fd-sun-ink: #1a1408;
+  --fd-flag-red: #d9302c;
+  --fd-flag-green: #2f8f46;
+  --fd-danger: #e0574a;
+  --fd-ok: #6fbf7f;
+
+  /* Type scale (1.25) — Noto Sans Arabic covers Arabic script and Latin. */
+  --fd-text-xs: 12px;
+  --fd-text-sm: 14px;
+  --fd-text-md: 16px;
+  --fd-text-lg: 20px;
+  --fd-text-xl: 25px;
+  --fd-text-2xl: 31px;
+  --fd-text-3xl: 39px;
+  --fd-text-hero: clamp(36px, 5.2vw, 68px);
+
+  /* 4-px spacing grid. */
+  --fd-s1: 4px;
+  --fd-s2: 8px;
+  --fd-s3: 12px;
+  --fd-s4: 16px;
+  --fd-s5: 24px;
+  --fd-s6: 32px;
+  --fd-s7: 48px;
+  --fd-s8: 64px;
+
+  --fd-radius-sm: 8px;
+  --fd-radius: 14px;
+  --fd-radius-lg: 22px;
+  --fd-shadow: 0 18px 50px rgb(0 0 0 / 45%), 0 2px 8px rgb(0 0 0 / 30%);
+  --fd-focus: 0 0 0 3px var(--fd-night), 0 0 0 5px var(--fd-sun);
+  --fd-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --fd-fast: 140ms;
+  --fd-med: 260ms;
+  --fd-slow: 450ms;
+  --fd-tap: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fd-fast: 1ms;
+    --fd-med: 1ms;
+    --fd-slow: 1ms;
+  }
+}

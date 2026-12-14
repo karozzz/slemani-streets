@@ -1,0 +1,36 @@
+{
+  "home": {
+    "inviteSale": "Home for sale",
+    "inviteOwn": "Your home",
+    "forSale": "For sale",
+    "yours": "Your home",
+    "name": {
+      "bazaar_room": "A room near the bazaar",
+      "quiet_flat": "A flat in a quiet street",
+      "tower_flat": "A tower flat"
+    },
+    "cash": "{{v}} IQD in your pocket",
+    "level": "Level {{n}} needed",
+    "buy": "Buy for {{price}} IQD",
+    "bought": "It is yours. Welcome home.",
+    "refuse": {
+      "poor": "Not enough money",
+      "level": "Reach level {{n}} first",
+      "owned": "It is already yours"
+    },
+    "restMorning": "Rest until morning",
+    "restEvening": "Rest until evening",
+    "startHere": "Start from here",
+    "lieLowHint": "Wanted and out of sight? Come to your door and lie low there.",
+    "lieLowPrompt": "Lie low",
+    "lying": "Lying low… {{n}}",
+    "lieLow": {
+      "clear": "They have lost you. The heat is off.",
+      "seen": "They are watching the door",
+      "left": "You left the door"
+    },
+    "pantry": "Pantry: {{n}} of {{max}} (tea and spices make a rest better)",
+    "stock": "Put tea and spices in the pantry",
+    "pantryRest": "A warm glass of tea at home. +{{armor}} armor"
+  }
+}

@@ -1,0 +1,8 @@
+numpy==2.5.4
+scipy==1.18.1
+soundfile==0.14.0
+pyworld==0.3.5
+setuptools==80.9.0
+pyloudnorm==0.2.0
+transformers==5.19.0
+torch==2.14.1

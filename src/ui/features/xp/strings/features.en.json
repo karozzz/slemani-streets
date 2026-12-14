@@ -1,0 +1,15 @@
+{
+  "xp": {
+    "perk": {
+      "paints": "New at this level: respray colours at the workshop",
+      "smg": "New at this level: the SMG at the supply shop",
+      "shotgun": "New at this level: the shotgun at the supply shop",
+      "flat2": "New at this level: a second home for sale",
+      "rifle": "New at this level: the rifle at the supply shop",
+      "flat3": "New at this level: the tower flat for sale",
+      "guestJob": "New at this level: drive guests to the landmarks (Jobs app)",
+      "breadJob": "New at this level: the bread round (Jobs app)",
+      "smartWear": "New at this level: the tailor sells the suit and the long coat"
+    }
+  }
+}

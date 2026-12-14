@@ -1,0 +1,10 @@
+{
+  "screen": {
+    "rotate": "أدر هاتفك أفقيًا لتلعب",
+    "fullscreen": "ملء الشاشة",
+    "exitFullscreen": "الخروج من ملء الشاشة",
+    "install": "ثبّت اللعبة",
+    "installLabel": "العب كتطبيق",
+    "installIos": "على آيفون: Share ثم Add to Home Screen"
+  }
+}

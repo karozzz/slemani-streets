@@ -1,0 +1,24 @@
+{
+  "a11y": {
+    "title": "دەستڕاگەیشتن",
+    "uiScale": "قەبارەی نووسین",
+    "highContrast": "HUDی دژبەری بەرز",
+    "highContrastHint": "پانێڵی تاریکتر و نووسینی دەوردراو",
+    "colourBlind": "دۆخی ڕەنگ‌کوێری",
+    "colourBlindHint": "نیشانەکانی نەخشە، هێڵی GPS، ئەڵقەکانی پێشبڕکێ، شریتی گەرمی و ڕێگاکان",
+    "colourBlindOff": "کوژاوە",
+    "colourBlindDeuteranopia": "دیوتێرانۆپیا",
+    "colourBlindProtanopia": "پرۆتانۆپیا",
+    "colourBlindTritanopia": "تریتانۆپیا",
+    "subtitles": "ژێرنووس",
+    "subtitlesHint": "پەیامی قسەکردن بۆ ئەوەی خەڵک پێت دەڵێن",
+    "subtitleSize": "قەبارەی ژێرنووس",
+    "sizeSmall": "بچووک",
+    "sizeMedium": "مامناوەند",
+    "sizeLarge": "گەورە",
+    "cameraAutoCentre": "ناوەندکردنی خۆکاری کامێرا",
+    "cameraAutoCentreHint": "بە پێ، دیمەن دوای کەمێک دەگەڕێتەوە پشتت",
+    "reduceFlashing": "کەمکردنەوەی بریسکە",
+    "reduceFlashingHint": "پریشکی کەمتر، بریسکەی چەکی بچووکتر، HUDی بێ لێدان"
+  }
+}

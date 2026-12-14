@@ -1,0 +1,24 @@
+{
+  "a11y": {
+    "title": "إمكانية الوصول",
+    "uiScale": "حجم النص",
+    "highContrast": "واجهة عالية التباين",
+    "highContrastHint": "لوحات أغمق ونص محدد",
+    "colourBlind": "وضع عمى الألوان",
+    "colourBlindHint": "علامات الخريطة وخط GPS وحلقات السباق وشريط الملاحقة والطرق",
+    "colourBlindOff": "إيقاف",
+    "colourBlindDeuteranopia": "عمى الأخضر",
+    "colourBlindProtanopia": "عمى الأحمر",
+    "colourBlindTritanopia": "عمى الأزرق",
+    "subtitles": "الترجمة النصية",
+    "subtitlesHint": "فقاعات كلام لما يقوله الناس لك",
+    "subtitleSize": "حجم الترجمة",
+    "sizeSmall": "صغير",
+    "sizeMedium": "متوسط",
+    "sizeLarge": "كبير",
+    "cameraAutoCentre": "توسيط الكاميرا تلقائياً",
+    "cameraAutoCentreHint": "سيراً على الأقدام تعود الكاميرا خلفك بعد لحظة",
+    "reduceFlashing": "تقليل الوميض",
+    "reduceFlashingHint": "شرر أقل، وميض أصغر للسلاح، واجهة بلا نبض"
+  }
+}

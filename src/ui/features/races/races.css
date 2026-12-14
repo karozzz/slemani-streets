@@ -1,0 +1,40 @@
+.feat-chip.race-chip {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-inline-size: min(92vw, 420px);
+  box-shadow: 0 0 0 2px rgb(255 194 61 / 65%);
+}
+.race-chip .race-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+}
+.race-result.m3 {
+  box-shadow: 0 0 0 3px rgb(255 205 60 / 90%);
+}
+.race-result.m2 {
+  box-shadow: 0 0 0 3px rgb(200 208 216 / 90%);
+}
+.race-result.m1 {
+  box-shadow: 0 0 0 3px rgb(196 128 72 / 90%);
+}
+.race-retry {
+  pointer-events: auto;
+  min-block-size: 44px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--c-accent);
+  color: #10161a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.race-retry:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feat-chip.race-chip {
+    animation: none;
+  }
+}

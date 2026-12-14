@@ -1,0 +1,414 @@
+{
+  "progress": {
+    "title": "My Slemani",
+    "stats": "Stats",
+    "milestones": "Milestones",
+    "unlocked": "{{done}} of {{total}} unlocked",
+    "playTime": "Time played",
+    "locked": "Not yet",
+    "album": "Poem pages",
+    "albumHint": "Loose pages are hidden around the city.",
+    "unknownPoet": "A poet of Slemani"
+  },
+  "unit": {
+    "km": "{{v}} km",
+    "kmh": "{{v}} km/h",
+    "cash": "{{v}} IQD",
+    "level": "Level {{v}}"
+  },
+  "stats": {
+    "walkedM": "Distance on foot",
+    "drivenM": "Distance driven",
+    "topSpeedKmh": "Top speed",
+    "chapters": "Story chapters finished",
+    "sideJobs": "Side jobs done",
+    "fares": "Taxi fares",
+    "deliveries": "Deliveries",
+    "races": "Races finished",
+    "cashEarned": "Money earned",
+    "teaCups": "Glasses of tea",
+    "firstAid": "First-aid kits used",
+    "armour": "Vests picked up",
+    "pages": "Poem pages found",
+    "photos": "Photos taken",
+    "streetHelp": "People helped on the street",
+    "highestHeat": "Highest heat",
+    "heatEscapes": "Police lost",
+    "knockouts": "Times knocked out",
+    "dominoWins": "Dominoes matches won",
+    "meals": "Meals at street stalls",
+    "nights": "Nights at home",
+    "repairs": "Cars repaired",
+    "resprays": "Cars resprayed",
+    "fitted": "Cars fitted with extras"
+  },
+  "milestone": {
+    "toast": "Milestone",
+    "first_steps": {
+      "title": "First steps",
+      "text": "Walk 500 m through the city."
+    },
+    "city_walker": {
+      "title": "City walker",
+      "text": "Walk 10 km. Slemani is best seen on foot."
+    },
+    "first_drive": {
+      "title": "On the road",
+      "text": "Drive your first kilometre."
+    },
+    "road_regular": {
+      "title": "Road regular",
+      "text": "Drive 50 km around the city."
+    },
+    "quick": {
+      "title": "In a hurry",
+      "text": "Reach 140 km/h."
+    },
+    "homecoming": {
+      "title": "Home again",
+      "text": "Finish the first story chapter."
+    },
+    "whole_story": {
+      "title": "Return to Slemani",
+      "text": "Finish all eight story chapters."
+    },
+    "helping_hand": {
+      "title": "Helping hand",
+      "text": "Finish five side jobs."
+    },
+    "first_tea": {
+      "title": "Chayak?",
+      "text": "Drink your first glass of tea."
+    },
+    "tea_lover": {
+      "title": "Teahouse regular",
+      "text": "Drink twenty glasses of tea."
+    },
+    "first_page": {
+      "title": "A loose page",
+      "text": "Find your first poem page."
+    },
+    "poetry_reader": {
+      "title": "Poetry reader",
+      "text": "Find twelve poem pages."
+    },
+    "all_pages": {
+      "title": "The whole book",
+      "text": "Find every poem page in the city."
+    },
+    "first_photo": {
+      "title": "Say cheese",
+      "text": "Take your first photo."
+    },
+    "good_neighbour": {
+      "title": "Good neighbour",
+      "text": "Help three people on the street."
+    },
+    "taxi_driver": {
+      "title": "Taxi driver",
+      "text": "Drive ten taxi fares."
+    },
+    "lay_low": {
+      "title": "Lay low",
+      "text": "Lose the police once."
+    },
+    "savings": {
+      "title": "Savings",
+      "text": "Earn 10,000 IQD."
+    },
+    "domino_champion": {
+      "title": "Teahouse champion",
+      "text": "Win three dominoes matches at the teahouse."
+    },
+    "first_meal": {
+      "title": "First kebab",
+      "text": "Eat at a street food stall"
+    },
+    "welcome_done": {
+      "title": "At home in Slemani",
+      "text": "Finish the welcome list."
+    }
+  },
+  "pickup": {
+    "tea": "Glass of tea",
+    "firstAid": "First-aid kit",
+    "armour": "Vest",
+    "health": "+{{v}} health",
+    "armor": "+{{v}} armour",
+    "teaLine": "Noshi gyan!"
+  },
+  "page": {
+    "found": "Poem page found",
+    "count": "{{n}} of {{total}}"
+  },
+  "poet": {
+    "nali": {
+      "name": "Nali",
+      "line": "One of the founders of classical Sorani poetry, from the Shahrazur plain near Slemani."
+    },
+    "salim": {
+      "name": "Salim",
+      "line": "Classical poet of Slemani, a friend and contemporary of Nali and Kurdi."
+    },
+    "kurdi": {
+      "name": "Kurdi",
+      "line": "Classical poet of the Baban era, remembered for his tender love poems."
+    },
+    "mahwi": {
+      "name": "Mahwi",
+      "line": "Sufi poet of Slemani whose mystic verses are still sung today."
+    },
+    "sheikh_raza": {
+      "name": "Sheikh Raza",
+      "line": "Witty classical poet famous for sharp humour, writing in four languages."
+    },
+    "piramerd": {
+      "name": "Piramerd",
+      "line": "Poet and journalist who made Slemani his home and kept the Newroz fires burning on its hill."
+    },
+    "goran": {
+      "name": "Abdulla Goran",
+      "line": "Father of modern Kurdish poetry, who brought new forms and plain spoken Kurdish into verse."
+    },
+    "sherko": {
+      "name": "Sherko Bekas",
+      "line": "Modern poet born in Slemani, son of the poet Fayaq Bekas, read across the world."
+    },
+    "century": "{{n}}th-century poet"
+  },
+  "event": {
+    "name": {
+      "mam_hasan": "Mam Hasan",
+      "kak_dara": "Kak Dara",
+      "pura_shilan": "Pura Shilan",
+      "mam_karim": "Mam Karim",
+      "wallet": "Lost wallet"
+    },
+    "line": {
+      "tea": "Chayak? Come, sit a moment!",
+      "parcelAsk": "Would you take this warm bread to my neighbour, Mam Karim? Thank you, dear!",
+      "walletThanks": "That is my wallet! Have a lovely day. Here, for your trouble.",
+      "parcelThanks": "Warm bread from Pura Shilan? How kind. Here, for your walk."
+    },
+    "goal": {
+      "wallet": "Return the wallet to its owner",
+      "parcel": "Take the bread to the neighbour"
+    },
+    "distance": "{{v}} m away",
+    "gaveUp": "The errand has passed. Perhaps another day."
+  },
+  "photo": {
+    "title": "Photo mode",
+    "open": "Take photos",
+    "fov": "Field of view",
+    "roll": "Tilt",
+    "looks": "Look",
+    "look": {
+      "none": "Natural",
+      "warm": "Warm evening",
+      "cool": "Cool morning",
+      "mono": "Black and white",
+      "film": "Faded film"
+    },
+    "take": "Take photo",
+    "hide": "Hide panel",
+    "close": "Close",
+    "hint": "Drag to turn, scroll to zoom, W A S D to move the view, Q E to tilt, G grid, Space takes a photo, H hides the panel, Esc closes",
+    "hintTouch": "Drag to turn, pinch to zoom, tap the screen to bring the panel back, two fingers to move the view sideways",
+    "hintPad": "L stick moves the view, R stick turns, LT / RT zoom, LB / RB tilt, A takes a photo, X grid, Y hides the panel, B closes",
+    "error": "The photo could not be saved",
+    "watermark": "Slemani Streets",
+    "time": "Time of day",
+    "grid": "Thirds grid",
+    "mark": "Name in corner"
+  },
+  "phone": {
+    "title": "Phone",
+    "carrier": "Slemani Mobile",
+    "back": "Back",
+    "close": "Close the phone",
+    "call": "Call",
+    "busy": "{{name}} is busy — they will text you.",
+    "noMessages": "No messages yet.",
+    "msgDone": "Thank you for today: “{{title}}”. Come by for tea again.",
+    "msgNext": "Come and see me when you can: “{{title}}”.",
+    "app": {
+      "messages": "Messages",
+      "contacts": "Contacts",
+      "map": "Map",
+      "camera": "Camera",
+      "slemani": "My Slemani",
+      "jobs": "Jobs"
+    }
+  },
+  "dominoes": {
+    "title": "Dominoes at the teahouse",
+    "invite": "Play dominoes with Mam Sabir",
+    "elder": "Mam Sabir",
+    "elderTiles": "{{n}} tiles",
+    "boneyard": "Pile: {{n}}",
+    "score": "You {{you}} · Mam Sabir {{elder}} — first to {{to}}",
+    "leave": "Leave the table",
+    "yourTurn": "Your turn — pick a tile",
+    "mustDraw": "No tile fits — draw one",
+    "mustPass": "No tile fits and the pile is empty — pass",
+    "elderTurn": "Mam Sabir is thinking…",
+    "youWonRound": "You took the round: +{{n}}",
+    "elderWonRound": "Mam Sabir took the round: +{{n}}",
+    "youWonMatch": "You won! \"Well played — another glass of tea?\"",
+    "elderWonMatch": "Mam Sabir wins this time. \"Come back tomorrow!\"",
+    "draw": "Draw a tile",
+    "pass": "Pass",
+    "nextRound": "Next round",
+    "again": "Play again",
+    "playLeft": "Play on the left end",
+    "playRight": "Play on the right end"
+  },
+  "shop": {
+    "tailor": {
+      "title": "Bazaar tailor",
+      "invite": "Visit the tailor",
+      "hello": "\"Welcome! What shall we make for you today?\"",
+      "thanks": "\"Wear it in good health!\""
+    },
+    "barber": {
+      "title": "Salim Street barber",
+      "invite": "Visit the barber",
+      "hello": "\"Sit down, sit down — tea is on the way.\"",
+      "thanks": "\"Naiman! Looking sharp.\""
+    },
+    "price": "Price: {{v}} IQD (you have {{cash}})",
+    "noChange": "Pick something to change",
+    "poor": "Not enough money for that.",
+    "buy": "Buy",
+    "undo": "Undo",
+    "leave": "Leave",
+    "locked": "Opens at level {{level}}"
+  },
+  "aim": {
+    "weaponKeys": "1–4 or wheel: weapons · right mouse: aim",
+    "weaponKeysTouch": "Weapon: switch · Aim: steady"
+  },
+  "job": {
+    "title": {
+      "taxi": "Taxi",
+      "delivery": "Delivery",
+      "tea": "Tea tray",
+      "bread": "Bread round",
+      "guest": "Guest tour"
+    },
+    "start": {
+      "taxi": "Start taxi shift",
+      "delivery": "Start kulicha delivery",
+      "tea": "Carry tea glasses",
+      "bread": "Start bread round",
+      "guest": "Drive a guest"
+    },
+    "about": {
+      "taxi": "Drive a car, pick up fares from the pavement and take them where they are going.",
+      "delivery": "Carry three boxes of warm kulicha to the neighbours, on foot or by car.",
+      "tea": "Carry a tray of hot tea glasses to the shops nearby, on foot and quickly, before it cools.",
+      "bread": "Take warm bread and kleicha from the bakery to four homes, on foot or by car.",
+      "guest": "A visitor to Slemani wants to see a landmark. Pick them up and drive them there."
+    },
+    "endJob": "End current job",
+    "goal": {
+      "needCar": "Drive a car to take fares",
+      "nextFare": "Looking for the next fare",
+      "pickup": "Pick up the fare",
+      "toPlace": "To {{place}}",
+      "toAround": "To the drop-off, around the corner",
+      "drop": "Drop {{n}} of {{total}}",
+      "onFoot": "Walk the tea over: no cars with a tray",
+      "guestWait": "Your guest is waiting nearby",
+      "pickupGuest": "Pick up your guest",
+      "bakery": "Fetch the bread at the bakery"
+    },
+    "taxi": {
+      "walkOut": "I will walk from here, thank you.",
+      "to": {
+        "erbil_citadel": "Bo the Citadel, please!",
+        "shar_park": "Bo Shar Park, please!",
+        "qaysari_bazaar": "Bo Qaysari Bazaar, please!",
+        "minaret_park": "Bo Minaret Park, please!",
+        "shanidar_park": "Bo Shanidar Park, please!",
+        "sami_abdulrahman_park": "Bo Sami Abdulrahman Park, please!",
+        "franso_hariri_stadium": "Bo the Franso Hariri stadium, please!",
+        "kurdistan_parliament": "Bo the Kurdistan Parliament, please!",
+        "domed_mall": "Bo Family Mall, please!",
+        "clock_tower_mall": "Bo Majidi Mall, please!",
+        "five_towers": "Bo Empire World, please!",
+        "tower_hotel": "Bo Divan Erbil, please!",
+        "canopy_hotel": "Bo Erbil Rotana, please!",
+        "crescent_towers": "Bo Gulan Park, please!",
+        "four_towers": "Bo MRF Quattro, please!",
+        "airport": "Bo Erbil International Airport, please!",
+        "tall_tower": "Bo E1 Tower, please!",
+        "bridge_towers": "Bo Tulip Towers, please!",
+        "arcade_bazaar": "Bo Nishtiman Bazaar, please!",
+        "glass_hotel": "Bo Erbil International Hotel, please!",
+        "fourteen_towers": "Bo Naz City, please!",
+        "red_stone_mall": "Bo Royal Mall, please!",
+        "ankawa": "Bo Ankawa, please!",
+        "around": "Just around the corner, I will show you the way!",
+        "three_towers": "Bo Diamond Towers, please!",
+        "tv_station": "Bo Ava TV Studios, please!",
+        "sara_square": "Bo Sara Square, please!",
+        "grand_bazaar": "Bo the Grand Bazaar, please!",
+        "azadi_park": "Bo Azadi Park, please!",
+        "salim_street": "Bo Salim Street, please!",
+        "stadium": "Bo the stadium, please!",
+        "tower_district": "Bo the Towers district, please!",
+        "amusement_park": "Bo the amusement park, please!",
+        "sarchnar": "Bo Sarchnar, please!"
+      }
+    },
+    "paid": {
+      "fare": "Fare paid: {{amount}}",
+      "fareTip": "Fare paid: {{amount}} + {{extra}} tip",
+      "drop": "Delivered: {{amount}}",
+      "dropBonus": "Delivered: {{amount}} + {{extra}} for being on time",
+      "daily": "Daily goal reached: +{{amount}}",
+      "guestTea": "Fare paid: {{amount}} + {{extra}} tip. The guest loved the tea!"
+    },
+    "cant": {
+      "mission": "Finish your current job first.",
+      "heat": "Not while the police are after you.",
+      "down": "Not right now.",
+      "travel": "Wait until you arrive.",
+      "indoors": "Step outside first.",
+      "errand": "Finish the favour you are doing first.",
+      "race": "Finish or end the time trial first.",
+      "quiet": "This is a quiet place. Start the job a little further away.",
+      "locked": "This job opens at level {{level}}."
+    },
+    "end": {
+      "user": "Job ended.",
+      "mission": "Job ended: a story mission has started.",
+      "heat": "Job ended: the police are after you.",
+      "down": "Job ended: you are hurt.",
+      "travel": "Job ended: you travelled away."
+    },
+    "locked": "Opens at level {{level}}",
+    "today": "Job of the day: better pay",
+    "streak": "Streak {{n}}: +{{bonus}}",
+    "bread": {
+      "loaded": "Warm from the oven. Off you go!"
+    },
+    "dailyGoal": {
+      "todo": "Today: {{done}} of {{goal}} jobs done (finish {{goal}} for {{bonus}})",
+      "done": "Today's goal done: {{goal}} jobs. Well done!"
+    }
+  },
+  "followAd": {
+    "tag": "Ad",
+    "title": "To continue, follow us",
+    "body": "Support us — follow us on Instagram.",
+    "follow": "Follow",
+    "loading": "Ad loading",
+    "chip": "Support me — follow",
+    "chipLabel": "Follow on Instagram",
+    "videoLabel": "Video ad",
+    "sound": "Tap for sound"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "bazaarShop": {
+    "invite": "Spice shop",
+    "hello": "Welcome! Fresh kleicha today.",
+    "thanks": "May it bring you health!",
+    "held": "Carried {{v}} / {{max}}",
+    "item": {
+      "kleicha": "Box of kleicha",
+      "honey": "Jar of mountain honey",
+      "spices": "Bag of spices",
+      "tea_pack": "Pack of black tea"
+    },
+    "refuse": {
+      "poor": "Not enough money",
+      "full": "You look well fed already",
+      "closed": "Closed, back at 9",
+      "carrying": "You can't carry any more of that"
+    }
+  }
+}

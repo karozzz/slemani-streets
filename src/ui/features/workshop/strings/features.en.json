@@ -1,0 +1,74 @@
+{
+  "workshop": {
+    "invite": "Car workshop",
+    "title": "Car workshop",
+    "leave": "Leave",
+    "cash": "You have {{cash}} IQD",
+    "price": "{{price}} IQD",
+    "repair": "Repair",
+    "condition": "Condition {{n}} %",
+    "repairFor": "Repair",
+    "goodAsNew": "Good as new",
+    "respray": "Respray",
+    "resprayFor": "Respray",
+    "wanted": "New paint, nobody knows the car: the police lose you. Costs double.",
+    "seen": "They can see you. Not now.",
+    "level": "Level {{n}}",
+    "current": "Now",
+    "paint": {
+      "white": "White",
+      "silver": "Silver",
+      "black": "Black",
+      "maroon": "Maroon",
+      "navy": "Navy",
+      "champagne": "Champagne",
+      "graphite": "Graphite",
+      "pearl": "Pearl",
+      "sand": "Sand",
+      "olive": "Olive",
+      "sky": "Sky blue",
+      "copper": "Copper"
+    },
+    "note": {
+      "repaired": "Good as new.",
+      "resprayed": "Fresh paint. Drive safe.",
+      "poor": "Not enough money.",
+      "seen": "They can see you. Not now.",
+      "fitted": "All fitted. Looks good.",
+      "locked": "Not at your level yet."
+    },
+    "custom": "Customise the car",
+    "fitFor": "Fit",
+    "tab": {
+      "paint": "Paint",
+      "wheels": "Wheels",
+      "tint": "Windows",
+      "plate": "Plate"
+    },
+    "kind": {
+      "rim": "Rims",
+      "finish": "Rim finish",
+      "tint": "Window tint",
+      "plate": "Plate number"
+    },
+    "mod": {
+      "rim": {
+        "five": "Five spoke",
+        "mesh": "Fine mesh",
+        "three": "Three spoke",
+        "steel": "Plain steel"
+      },
+      "finish": {
+        "alloy": "Silver",
+        "chrome": "Chrome",
+        "black": "Black",
+        "body": "Body colour"
+      },
+      "tint": {
+        "none": "Clear",
+        "light": "Light tint",
+        "dark": "Dark tint"
+      }
+    }
+  }
+}

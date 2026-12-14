@@ -1,0 +1,10 @@
+{
+  "screen": {
+    "rotate": "بۆ یاریکردن مۆبایلەکەت بە پاڵ بخە",
+    "fullscreen": "پڕبەشاشە",
+    "exitFullscreen": "دەرچوون لە پڕبەشاشە",
+    "install": "یارییەکە دابمەزرێنە",
+    "installLabel": "وەک ئەپ یاری بکە",
+    "installIos": "لە ئایفۆن: Share، پاشان Add to Home Screen"
+  }
+}

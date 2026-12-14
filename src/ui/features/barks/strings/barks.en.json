@@ -1,0 +1,54 @@
+{
+  "barks": {
+    "any": {
+      "0": "Welcome, welcome! How are you?",
+      "1": "Hello, friend. Hope your day is going well.",
+      "2": "Good to see you! Say hi to the family.",
+      "3": "Hello! Lovely weather for a walk, isn't it?"
+    },
+    "morning": {
+      "0": "Good morning! Have you had breakfast yet?",
+      "1": "Morning! The bread's still warm at the bakery.",
+      "2": "Good morning. May your day be an easy one."
+    },
+    "evening": {
+      "0": "Good evening! Off to the park tonight?",
+      "1": "Evening! The Citadel looks lovely with the lights on.",
+      "2": "Good evening. Have a peaceful night."
+    },
+    "bazaar": {
+      "0": "Welcome to the bazaar. Don't get lost among the spices!",
+      "1": "Hello! Try the honey here, it's from the mountains."
+    },
+    "shop": {
+      "0": "Welcome! Come in, looking is free.",
+      "1": "Hello, friend! Everything is fresh today.",
+      "2": "Welcome, welcome! A good price, just for you."
+    },
+    "tea": {
+      "0": "Hello! Come, have a glass of tea. The stall is {{dir}}, about {{m}} m.",
+      "1": "Welcome! You look tired. There's tea {{dir}}, about {{m}} m. Next one's on me!"
+    },
+    "drive": {
+      "0": "Easy, easy! This isn't a race track!",
+      "1": "Slow down, brother. The street isn't going anywhere!",
+      "2": "Hey! Your car has brakes too, you know!"
+    },
+    "dir": {
+      "ahead": "straight ahead",
+      "behind": "behind you",
+      "left": "to your left",
+      "right": "to your right"
+    },
+    "newroz": {
+      "0": "Newroz pîroz bê! Happy Newroz!",
+      "1": "Happy Newroz! Come and join the dancing by the fire.",
+      "2": "Newroz pîroz bê, friend. May the new year be kind to you."
+    },
+    "gift": {
+      "0": "Oh, you shouldn't have! May your hands never tire. Thank you, friend.",
+      "1": "From the bazaar? You are too kind. Our door is always open to you.",
+      "2": "God keep you! A gift from the heart, you've made my day."
+    }
+  }
+}

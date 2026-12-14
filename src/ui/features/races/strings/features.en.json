@@ -1,0 +1,38 @@
+{
+  "races": {
+    "app": "Time trials",
+    "route": {
+      "r60": "60 m Road",
+      "r100": "100 m Road",
+      "gulan": "Gulan Street",
+      "airport": "Airport Road"
+    },
+    "start": {
+      "r60": "Start the 60 m Road time trial",
+      "r100": "Start the 100 m Road time trial",
+      "gulan": "Start the Gulan Street time trial",
+      "airport": "Start the Airport Road time trial"
+    },
+    "go": "Go!",
+    "checkpoint": "Checkpoint {{n}} of {{total}}",
+    "medal": {
+      "none": "No medal",
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold"
+    },
+    "best": "Best {{time}}",
+    "newBest": "New best time!",
+    "noBest": "No time yet",
+    "needCar": "Get in a car to run a time trial.",
+    "toStart": {
+      "r60": "Drive to the start of 60 m Road: follow the GPS.",
+      "r100": "Drive to the start of 100 m Road: follow the GPS.",
+      "gulan": "Drive to the start of Gulan Street: follow the GPS.",
+      "airport": "Drive to the start of Airport Road: follow the GPS."
+    },
+    "cancelled": "Time trial ended.",
+    "busy": "You're busy: finish the job, errand or story first.",
+    "retry": "Retry"
+  }
+}

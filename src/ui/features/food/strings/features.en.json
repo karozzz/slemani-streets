@@ -1,0 +1,25 @@
+{
+  "food": {
+    "invite": "Food stall",
+    "offerTea": "Come, have a glass of tea",
+    "title": "Food stall",
+    "hello": "Fresh and hot. What will it be?",
+    "item": {
+      "tea": "Tea",
+      "kebab": "Samoon and kebab",
+      "dolma": "Dolma plate"
+    },
+    "price": "{{price}} IQD",
+    "heal": "+{{v}} health",
+    "healFull": "Full health",
+    "health": "Health {{v}}",
+    "cash": "{{v}} IQD in your pocket",
+    "eating": "Eating",
+    "thanks": "Noshî gyan! Enjoy.",
+    "refuse": {
+      "poor": "Not enough money",
+      "full": "You look well fed already",
+      "closed": "Closed, back at 7"
+    }
+  }
+}

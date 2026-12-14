@@ -1,0 +1,12 @@
+# Cloudflare Worker static assets (ADR-039): the game on the Vercel domain fetches the city from the Worker.
+/city/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/city/manifest.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/city/map.binz
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate

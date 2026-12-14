@@ -1,0 +1,35 @@
+{
+  "list": {
+    "welcomeTitle": "Welcome to Slemani",
+    "todayTitle": "Today",
+    "chipLabel": "{{title}}: {{count}} done. Open the list",
+    "welcomeLead": "Six first things to do in the city. All six: {{v}} IQD.",
+    "todayLead": "Three things for today. All three: {{v}} IQD more.",
+    "done": "Done",
+    "todo": "To do",
+    "progress": "{{v}} of {{of}}",
+    "reward": "{{v}} IQD",
+    "showMe": "Show me",
+    "allDone": "All done for today. New tasks after midnight.",
+    "streak": "Days in a row: {{n}}",
+    "task": {
+      "tea": "Take a glass of tea",
+      "car": "Get in a car",
+      "waypoint": "Set a waypoint on the map",
+      "eat": "Eat something at a food stall",
+      "photo": "Take a photo (the Citadel from Shar Park is a good one)",
+      "job": "Finish a taxi fare or a delivery (phone, Jobs)",
+      "drive5": "Drive 5 km",
+      "fares2": "Two taxi fares",
+      "domino": "Win a game of dominoes",
+      "help": "Help a neighbour",
+      "teas3": "Three glasses of tea",
+      "walk2": "Walk 2 km",
+      "meal": "Eat at a food stall",
+      "photos2": "Take two photos",
+      "delivery": "One delivery run",
+      "greet5": "Greet five people",
+      "lap": "Finish a lap"
+    }
+  }
+}

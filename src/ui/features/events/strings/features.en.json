@@ -1,0 +1,13 @@
+{
+  "city": {
+    "today": {
+      "title": "Today in Slemani",
+      "none": "An ordinary day: tea, traffic and the bazaar.",
+      "friday_picnic": "Families picnic in Shar Park and Sami Park this afternoon.",
+      "friday_noon": "The bazaar is quiet at Friday noon.",
+      "evening_promenade": "Evening promenade at Shar Park, vendors out.",
+      "newroz": "Newroz! Flags, dancing circles and greetings across the city.",
+      "newroz_night": "Newroz bonfires and festive lights in Sami Park after dark."
+    }
+  }
+}

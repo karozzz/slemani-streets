@@ -1,0 +1,76 @@
+/* Food stall panel (G01): one column, 48 px targets, logical properties for RTL. */
+.food-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 0 10px;
+  color: var(--c-ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+.food-menu {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.food-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 12px;
+  inline-size: 100%;
+  min-block-size: 56px;
+  padding-block: 8px;
+  padding-inline: 14px;
+  border: 0;
+  border-inline-start: 4px solid #f08a24;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  color: var(--c-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.food-item:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.food-item:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.food-name {
+  font-weight: 700;
+}
+.food-heal {
+  grid-column: 1;
+  color: var(--c-ink-dim);
+  font-size: 0.85rem;
+}
+.food-price {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--c-accent);
+}
+.food-line {
+  min-block-size: 1.5em;
+  margin-block: 12px 0;
+  font-style: italic;
+}
+.food-eating::after {
+  content: ' …';
+  animation: food-steam 1.2s ease-in-out infinite;
+}
+@keyframes food-steam {
+  50% {
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .food-eating::after {
+    animation: none;
+  }
+}

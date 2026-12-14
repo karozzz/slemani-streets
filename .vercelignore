@@ -1,0 +1,8 @@
+# The city is served by the Cloudflare Worker in production (ADR-039), not by Vercel.
+public/city
+# Vercel builds from source: local build output, docs and screenshots only slow the upload.
+dist
+docs
+tests/e2e
+test-results
+.wrangler

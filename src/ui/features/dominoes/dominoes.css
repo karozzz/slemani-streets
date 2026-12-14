@@ -1,0 +1,196 @@
+/* Teahouse dominoes (FEATURE_GAP #11): warm wood table; logical properties for RTL (tile rows stay LTR). */
+.domino-scrim {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(12px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom))
+    calc(12px + var(--safe-left));
+  background: rgb(0 0 0 / 45%);
+  z-index: 20;
+}
+.domino-panel {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto auto;
+  gap: 10px;
+  width: min(980px, 100%);
+  max-height: 100%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 3%) 0 2px, transparent 2px 22px),
+    linear-gradient(180deg, #6b4423 0%, #553419 100%);
+  box-shadow:
+    0 0 0 3px #3a2410,
+    0 18px 40px rgb(0 0 0 / 55%);
+  color: #f6ecd8;
+}
+.domino-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.domino-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.domino-score {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+  color: #f2d9a8;
+}
+.domino-close,
+.domino-actions button,
+.domino-invite {
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.domino-close {
+  background: rgb(0 0 0 / 30%);
+  color: #f6ecd8;
+}
+.domino-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.domino-actions button {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+.domino-elder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+.domino-backs {
+  display: flex;
+  gap: 3px;
+}
+.domino-backs i {
+  width: 12px;
+  height: 22px;
+  border-radius: 3px;
+  background: #2a1a0c;
+  box-shadow: inset 0 0 0 1.5px #8a6a3a;
+}
+.domino-yard {
+  margin-inline-start: auto;
+  color: #e8d2a6;
+}
+.domino-line {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: 2px;
+  min-height: 76px;
+  overflow-x: auto;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgb(30 70 45 / 55%);
+}
+.domino {
+  flex: none;
+}
+.domino-face {
+  fill: #f8f3e6;
+  stroke: #b9ab8c;
+}
+.domino-bar {
+  stroke: #9a8c6c;
+  stroke-width: 1.5;
+}
+.domino-pips {
+  fill: #2b2119;
+}
+.domino-status {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+.domino-hand {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.domino-slot {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  opacity: 0.6;
+}
+.domino-slot.playable {
+  opacity: 1;
+  background: rgb(242 179 61 / 22%);
+}
+.domino-place {
+  min-width: 44px;
+  min-height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.domino-slot.playable:has(.domino-place + .domino-place) {
+  grid-template-columns: 1fr 1fr;
+}
+.domino-slot.playable:has(.domino-place + .domino-place) .domino {
+  grid-column: 1 / -1;
+}
+.domino-invite {
+  position: absolute;
+  inset-block-end: calc(26% + var(--safe-bottom));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #6b4423;
+  color: #f6ecd8;
+  box-shadow: 0 0 0 2px #f2b33d;
+  z-index: 6;
+}
+[dir='rtl'] .domino-invite {
+  translate: 50% 0;
+}
+.domino-invite kbd {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #f6ecd8;
+  color: #3a2410;
+  font: inherit;
+  font-size: 0.8rem;
+}
+@media (max-height: 500px) {
+  .domino-panel {
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .domino-line {
+    min-height: 66px;
+    padding: 4px;
+  }
+  .domino-hand {
+    gap: 4px;
+  }
+  .domino-slot .domino {
+    width: 24px;
+    height: 48px;
+  }
+  .domino-invite {
+    inset-block-end: auto;
+    inset-block-start: calc(30% + var(--safe-top));
+  }
+}

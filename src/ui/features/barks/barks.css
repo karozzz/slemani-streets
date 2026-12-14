@@ -1,0 +1,32 @@
+.bark-bubble {
+  position: fixed;
+  z-index: 5;
+  margin: 0;
+  padding: 6px 12px;
+  max-inline-size: min(70vw, 260px);
+  transform: translate(-50%, -100%);
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  color: var(--c-ink);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+
+.bark-bubble::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: calc(50% - 6px);
+  border: 6px solid transparent;
+  border-block-start-color: var(--c-panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bark-bubble {
+    transition: none;
+  }
+}

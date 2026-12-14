@@ -1,0 +1,16 @@
+// Cloudflare Worker for accounts + city data (ADR-039). Deploy: npm run worker:deploy
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "gtasuli",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // /city/* (and the rest of public/) are static assets: free, and served without running the Worker.
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "gtasuli", "database_id": "<your-d1-database-id>" },
+  ],
+  // GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and SESSION_SECRET are secrets: wrangler secret put <NAME>
+  "vars": { "APP_ORIGIN": "https://your-domain.example" },
+  "observability": { "enabled": true },
+}

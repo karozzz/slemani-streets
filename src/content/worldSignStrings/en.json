@@ -1,0 +1,21 @@
+{
+  "worldSigns": {
+    "trade": {
+      "bakery": "Bakery",
+      "teahouse": "Teahouse",
+      "pharmacy": "Pharmacy",
+      "shop": "Shop",
+      "barber": "Barber",
+      "jeweller": "Jeweller",
+      "mobile": "Mobile phones",
+      "clothing": "Clothing",
+      "tailor": "Tailor"
+    },
+    "ad": {
+      "tea": "Drink tea with friends",
+      "tourism": "Slemani welcomes you",
+      "goyzha": "Walk up Goyzha"
+    },
+    "plateRegion": "ERBIL"
+  }
+}

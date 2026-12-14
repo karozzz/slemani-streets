@@ -1,0 +1,55 @@
+.car-patch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  color: var(--c-ink);
+  font-size: 0.9rem;
+  max-inline-size: min(92vw, 360px);
+}
+.car-patch progress {
+  inline-size: 120px;
+  accent-color: var(--c-accent);
+}
+/* The condition gauge beside the speedometer: four wrench segments; the count and a shape change carry it, not colour. */
+.car-gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-inline-start: 8px;
+}
+.car-gauge svg {
+  inline-size: 14px;
+  block-size: 14px;
+  fill: currentColor;
+}
+.car-gauge i {
+  display: block;
+  inline-size: 7px;
+  block-size: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.car-gauge i.on {
+  background: currentColor;
+}
+.car-gauge[data-stage='2'],
+.car-gauge[data-stage='3'] {
+  color: #f0a020;
+}
+.car-gauge[data-stage='4'] {
+  color: #e0443a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .car-gauge[data-stage='3'] svg,
+  .car-gauge[data-stage='4'] svg {
+    animation: car-gauge-blink 1s steps(2, jump-none) infinite;
+  }
+}
+@keyframes car-gauge-blink {
+  50% {
+    opacity: 0.25;
+  }
+}

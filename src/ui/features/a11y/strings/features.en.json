@@ -1,0 +1,24 @@
+{
+  "a11y": {
+    "title": "Accessibility",
+    "uiScale": "Text size",
+    "highContrast": "High-contrast HUD",
+    "highContrastHint": "Darker panels and outlined text",
+    "colourBlind": "Colour-blind mode",
+    "colourBlindHint": "Map markers, GPS line, race rings, heat bar and roads",
+    "colourBlindOff": "Off",
+    "colourBlindDeuteranopia": "Deuteranopia",
+    "colourBlindProtanopia": "Protanopia",
+    "colourBlindTritanopia": "Tritanopia",
+    "subtitles": "Captions",
+    "subtitlesHint": "Speech bubbles for what people say to you",
+    "subtitleSize": "Caption size",
+    "sizeSmall": "Small",
+    "sizeMedium": "Medium",
+    "sizeLarge": "Large",
+    "cameraAutoCentre": "Camera auto-centre",
+    "cameraAutoCentreHint": "On foot the view swings back behind you after a moment",
+    "reduceFlashing": "Reduce flashing",
+    "reduceFlashingHint": "Fewer sparks, smaller muzzle flashes, no pulsing HUD"
+  }
+}

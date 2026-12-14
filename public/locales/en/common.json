@@ -1,0 +1,997 @@
+{
+  "title": "Slemani Streets",
+  "subtitle": "Milestone 0 · Downtown preview",
+  "loading": {
+    "boot": "Starting…",
+    "city": "Loading the city",
+    "chunks": "{{loaded}} of {{total}} city blocks"
+  },
+  "error": {
+    "noRenderer": "Your browser can't run 3D graphics (no WebGPU or WebGL 2). Try a recent Chrome, Edge, Safari or Firefox.",
+    "loadFailed": "The city failed to load. Check your connection and try again.",
+    "contextLost": "The graphics were reset by the device. Your progress is saved — reload to keep playing.",
+    "reload": "Try again"
+  },
+  "hud": {
+    "fps": "FPS",
+    "backend": "Renderer",
+    "tier": "Quality",
+    "chunks": "Blocks",
+    "drawCalls": "Draw calls",
+    "position": "Position",
+    "altitude": "{{value}} m",
+    "speed": "km/h",
+    "gear": "Gear",
+    "reverse": "R",
+    "neutral": "N",
+    "health": "Health",
+    "armor": "Armor",
+    "heat": "Heat level {{level}}",
+    "heatShort": "Heat",
+    "heatLost": "You lost them",
+    "searching": "Searching",
+    "currency": "IQD",
+    "reloading": "Reloading",
+    "noWeapons": "Weapons away — a place of worship or remembrance",
+    "knockedOut": "Knocked out",
+    "knockedOutSub": "Someone called for help…",
+    "recovered": "Back on your feet",
+    "level": "Level {{level}}",
+    "xp": "Experience",
+    "xpGain": "+{{value}} XP",
+    "carrying": "Carrying: {{item}}",
+    "weaponWheel": "Weapon wheel",
+    "wheelHint": "Point at a weapon and let go · back to the centre or Esc keeps yours",
+    "wheelHintTouch": "Drag to a weapon and lift · back to the centre keeps yours",
+    "wheelTake": "Let go to take it",
+    "wheelKeep": "Keep this one",
+    "wheelNotCarried": "Not carried",
+    "frameTime": "Frame",
+    "ms": "{{value}} ms",
+    "renderScale": "Resolution"
+  },
+  "tier": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "controls": {
+    "desktop": "WASD move · drag mouse to look · E/Q up/down · Shift faster · G land · M map",
+    "touch": "Left side: move · Right side: look",
+    "drive": "W/S gas · brake/reverse · A/D steer · Space handbrake · H horn · C camera · R reset · F get out · G fly · M map",
+    "foot": "WASD move · Shift sprint · Space jump · click to capture the mouse · RMB aim · LMB fire · R reload · Q fists · C crouch · 1–4 / wheel weapon · V first/third person · F get in a car · G fly · M map",
+    "footTouch": "Left side: move · Right side: look · buttons: fire, aim, jump",
+    "groupFoot": "On foot",
+    "groupDrive": "Driving",
+    "groupGeneral": "Map & menus",
+    "groupTouch": "Touch controls",
+    "key": {
+      "rmb": "Right mouse",
+      "lmb": "Left mouse"
+    },
+    "action": {
+      "sprint": "Sprint",
+      "walk": "Walk",
+      "jump": "Jump",
+      "aim": "Aim",
+      "fire": "Fire",
+      "reload": "Reload",
+      "fists": "Fists",
+      "crouch": "Crouch",
+      "weapons": "Choose weapon (or mouse wheel)",
+      "view": "First / third person",
+      "interact": "Talk, open doors, get in a car",
+      "handbrake": "Handbrake",
+      "horn": "Horn",
+      "camera": "Change camera",
+      "resetCar": "Reset car",
+      "getOut": "Get out",
+      "map": "Map",
+      "pause": "Pause menu",
+      "phone": "Phone",
+      "photo": "Photo mode",
+      "fly": "Fly camera",
+      "enterPlace": "Go into a teahouse, tailor or barber (when asked in)",
+      "touchMove": "Left stick: move",
+      "touchLook": "Drag the right side: look around",
+      "touchButtons": "Buttons: fire, aim, jump",
+      "touchInteract": "Interact button: talk, open doors, get in a car",
+      "weaponWheel": "Weapon wheel (hold; the city slows down)",
+      "touchWheel": "Hold the Weapon button: weapon wheel",
+      "forward": "Forward / gas",
+      "back": "Back / brake and reverse",
+      "left": "Left / steer left",
+      "right": "Right / steer right",
+      "list": "Open the list",
+      "move": "Move",
+      "gasBrake": "Gas / brake and reverse",
+      "steer": "Steer"
+    },
+    "rebind": "Change the key for {{action}}",
+    "change": "Change",
+    "pressKey": "Press a key… (Esc cancels)",
+    "conflict": "Also used by: {{action}}",
+    "reserved": "This key is taken by a menu",
+    "resetKeys": "Keyboard layout",
+    "reset": "Reset to defaults"
+  },
+  "lang": {
+    "label": "Language",
+    "ckb": "کوردی",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "credits": {
+    "data": "Map data",
+    "title": "Credits",
+    "dataNote": "The city is built from open map data. Please keep the attribution when you share screenshots.",
+    "software": "Software",
+    "fonts": "Fonts",
+    "art": "Art and audio",
+    "artNote": "Every model, texture and sound in the game is made by the game itself while it runs. There are no third-party art or audio files.",
+    "references": "References and inspiration",
+    "referencesNote": "Ideas only. No code or assets were copied from these projects.",
+    "license": "Licence",
+    "openLink": "Open {{name}} in a new tab",
+    "liveData": "Data in this session"
+  },
+  "touch": {
+    "gas": "Gas",
+    "brake": "Brake",
+    "handbrake": "Handbrake",
+    "horn": "Horn",
+    "reset": "Reset",
+    "fire": "Fire",
+    "aim": "Aim",
+    "jump": "Jump",
+    "reload": "Reload",
+    "weapon": "Weapon",
+    "exit": "Get out",
+    "crouch": "Crouch",
+    "sprint": "Run",
+    "punch": "Punch"
+  },
+  "mode": {
+    "drive": "Drive",
+    "fly": "Fly",
+    "toggle": "Switch drive / fly",
+    "land": "Land"
+  },
+  "sound": {
+    "on": "Sound on",
+    "off": "Sound off"
+  },
+  "vehicle": {
+    "saray_sedan": "Saray Sedan",
+    "zagros_suv": "Zagros SUV",
+    "bazaar_pickup": "Bazaar pickup",
+    "line_minibus": "Line minibus",
+    "kolan_hatch": "Kolan hatch"
+  },
+  "map": {
+    "title": "Map",
+    "open": "Open map (M)",
+    "streetNumber": "Street {{n}}",
+    "hint": "Drag to move · scroll or pinch to zoom · tap a place or any point",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "me": "My location",
+    "close": "Close (M)",
+    "places": "Places",
+    "objective": "Objective",
+    "legendObjective": "Objective",
+    "legendJob": "Job",
+    "legendWaypoint": "Waypoint",
+    "legendYou": "You",
+    "legendEnemy": "Hostile",
+    "fastTravel": "Fast travel",
+    "setWaypoint": "Set waypoint",
+    "clearWaypoint": "Remove waypoint",
+    "distance": "{{value}} away",
+    "pickedPoint": "Selected point",
+    "unavailable": "The map could not be loaded.",
+    "travelling": "Fast travelling…",
+    "metres": "{{value}} m",
+    "kilometres": "{{value}} km",
+    "northShort": "N",
+    "travelBlockedMission": "Not during a mission",
+    "travelBlockedHeat": "Lose the police first",
+    "landmarks": "Landmarks",
+    "landmarkTravel": "Fast travel on foot"
+  },
+  "place": {
+    "kurdistan_parliament": "Kurdistan Parliament",
+    "domed_mall": "Family Mall",
+    "clock_tower_mall": "Majidi Mall",
+    "five_towers": "Empire World",
+    "tower_hotel": "Divan Erbil",
+    "canopy_hotel": "Erbil Rotana",
+    "crescent_towers": "Gulan Park",
+    "four_towers": "MRF Quattro",
+    "airport": "Erbil International Airport",
+    "tall_tower": "E1 Tower",
+    "bridge_towers": "Tulip Towers",
+    "arcade_bazaar": "Nishtiman Bazaar",
+    "glass_hotel": "Erbil International Hotel",
+    "fourteen_towers": "Naz City",
+    "red_stone_mall": "Royal Mall",
+    "mudhafaria_minaret": "Mudhafaria Minaret",
+    "st_joseph_cathedral": "St Joseph Cathedral",
+    "three_towers": "Diamond Towers",
+    "tv_station": "Ava TV Studios",
+    "sara_square": "Sara Square",
+    "great_mosque": "Great Mosque",
+    "grand_bazaar": "Grand Bazaar",
+    "azadi_park": "Azadi Park",
+    "salim_street": "Salim Street",
+    "amna_suraka": "Amna Suraka (memorial)",
+    "stadium": "Sulaimani Stadium",
+    "tower_district": "Tower District",
+    "amusement_park": "Amusement Park",
+    "sarchnar": "Sarchnar"
+  },
+  "weapon": {
+    "pistol": "Pistol",
+    "smg": "SMG",
+    "shotgun": "Shotgun",
+    "rifle": "Rifle",
+    "fists": "Fists"
+  },
+  "prompt": {
+    "enter": "Get in",
+    "carjack": "Take the car",
+    "talk": "Talk",
+    "door": "Go inside",
+    "exitDoor": "Go outside",
+    "doorClosed": "Closed — opens at {{time}}",
+    "retry": "Retry mission",
+    "stopping": "Stopping to get out…"
+  },
+  "settings": {
+    "title": "Settings",
+    "resume": "Resume",
+    "sound": "Sound",
+    "volume": "Volume",
+    "voices": "Character voices",
+    "voice_volume": "Voice volume",
+    "quality": "Graphics",
+    "auto": "Auto",
+    "view": "Camera",
+    "viewThird": "Third person",
+    "viewFirst": "First person",
+    "sensitivity": "Look sensitivity",
+    "stats": "Performance stats",
+    "controls": "Controls",
+    "daySpeed": "Day length",
+    "daySpeedSlow": "Slow",
+    "daySpeedNormal": "Normal",
+    "daySpeedFast": "Fast",
+    "freezeTime": "Freeze time of day",
+    "timeOfDay": "Time of day",
+    "storyMissions": "Story missions",
+    "storyMissionsHint": "Off: free roam — no missions start, just the city.",
+    "phone_graphics": "Phone graphics",
+    "phone_sharp": "Full power",
+    "phone_saver": "Battery saver",
+    "fps": "Frame rate",
+    "fps_30": "30 · battery saver",
+    "fps_60": "60 · smooth",
+    "resolution": "Resolution",
+    "resolution_pct": "{{value}}%",
+    "shadows": "Shadows",
+    "crowd": "Crowd density",
+    "crowd_low": "Low",
+    "crowd_medium": "Medium",
+    "crowd_full": "Full",
+    "drawDistance": "Draw distance",
+    "drawDistance_near": "Near",
+    "drawDistance_normal": "Normal",
+    "drawDistance_far": "Far",
+    "debug": "Debug tools"
+  },
+  "account": {
+    "local": "Local profile (this browser)",
+    "logout": "Log out"
+  },
+  "npc": {
+    "mam_rahim": "Mam Rahim",
+    "kak_azad": "Kak Azad",
+    "hama_taxi": "Hama the taxi driver",
+    "nasreen": "Nasreen",
+    "shilan": "Shilan",
+    "pura_gulzar": "Aunt Gulzar",
+    "tofan": "Tofan"
+  },
+  "interior": {
+    "erbil_chaikhana": "Teahouse",
+    "erbil_spice_shop": "Spice shop",
+    "citadel_textile_house": "Textile House",
+    "shar_family_cafe": "Family café",
+    "bazaar_teahouse": "Kak Azad's teahouse",
+    "salim_shop": "Nasreen's shop",
+    "sara_apartment": "Flat near Sara Square",
+    "depot_warehouse": "Warehouse",
+    "azadi_office": "Office near Azadi Park"
+  },
+  "mission": {
+    "skip": "Skip mission",
+    "skipConfirm": "Tap again to skip",
+    "item": {
+      "tea": "a tea tray",
+      "package": "a package",
+      "papers": "a folder of papers",
+      "ledger": "the ledger"
+    },
+    "tea_delivery": {
+      "title": "Tea, Still Hot",
+      "l1": "Nasreen at the shop on Salim Street hasn't had her tea yet. That's a crime in this city!",
+      "l2": "Take the tray from the counter and get it to her before it goes cold. Fast — but don't spill!",
+      "o1": "Pick up the tea tray from the counter",
+      "o2": "Take the tea to the shop on Salim Street",
+      "o3": "Give the tea to Nasreen",
+      "l3": "Still hot! Azad always finds the good ones. Here, for your trouble."
+    },
+    "taxi_fare": {
+      "title": "Hama's Fare",
+      "l1": "My back is killing me and a customer is waiting to go to Azadi Park. Can you drive him for me?",
+      "l2": "Grab a car — any car — and get my customer there quickly. Slemani drivers are… creative. Stay sharp.",
+      "o1": "Get in a car",
+      "o2": "Drive the customer to Azadi Park",
+      "l3": "He says you drive like a local. That's a compliment — mostly. Here's your share."
+    },
+    "bazaar_package": {
+      "title": "The Missing Courier",
+      "l1": "A package for a family near Sara Square is sitting in the warehouse. The courier never showed up.",
+      "l2": "Pick it up from the warehouse and bring it to their flat. They're expecting it today.",
+      "o1": "Go to the warehouse",
+      "o2": "Pick up the package",
+      "o3": "Take the package to the flat near Sara Square",
+      "o4": "Leave the package on the table",
+      "l3": "Delivered. Nasreen will be glad — and so will my pocket."
+    },
+    "stadium_run": {
+      "title": "Kick-off",
+      "l1": "The team bus left the kit bag behind! Get it to the stadium before kick-off — you've got under two minutes.",
+      "o1": "Race to the stadium",
+      "l2": "Just in time! The whole stand will cheer — even if they don't know it was you."
+    },
+    "office_papers": {
+      "title": "Signed Before Sunset",
+      "l1": "These contracts must be signed today, and the owner is drinking tea at Kak Azad's — as always.",
+      "l2": "Take the folder from my desk and bring it to him. Please hurry, the office closes soon.",
+      "o1": "Take the folder from the desk",
+      "o2": "Take the papers to the teahouse by the bazaar",
+      "o3": "Give the papers to Kak Azad",
+      "l3": "Papers? On a tea break? Fine, fine — for Shilan, anything. Take this for the walk."
+    },
+    "hud": {
+      "enemies": "{{crew}} left: {{n}}",
+      "heatGoal": "Break line of sight and stay hidden until the heat is gone",
+      "retryKey": "Press F to retry",
+      "carHint": "Walk up to any car and press F",
+      "carHintTouch": "Walk up to any car and tap Get in",
+      "retryTap": "Tap to retry"
+    },
+    "ch1_homecoming": {
+      "title": "Homecoming",
+      "l1": "{{name}}! Is it really you? Ten years in Germany, and you come back dressed like a tourist!",
+      "l2": "Come here, let me look at you. Your aunt Gulzar has been rolling dolma since dawn — don't tell her I told you.",
+      "l3": "But first, tea. Walk with me to Kak Azad's teahouse by the bazaar. The city has changed a little… not all of it for the better.",
+      "o1": "Walk with Mam Rahim to the teahouse by the bazaar",
+      "o2": "Sit down with Kak Azad inside",
+      "l4": "So this is Rahim's famous {{name}}! Sit, sit. The tea is fresh and my wife sent kulicha — eat, eat.",
+      "l5": "I won't lie to you. A crew calling themselves the Black Snakes is squeezing the bazaar. \"Protection money\", they call it.",
+      "l6": "Whoever doesn't pay finds their shop door smashed. Yesterday they took Hama's taxi — his only bread.",
+      "l7": "The police are slow and the Snakes are quick. Someone has to stand up for this street.",
+      "l8": "Take this pistol. My father kept it in a drawer for forty years. Better it protects the bazaar than collects dust.",
+      "l9": "Come back when you're ready. And finish your tea — in this house nobody leaves a full glass."
+    },
+    "ch2_collectors": {
+      "title": "Collectors",
+      "l1": "Bad news, {{name}}. Snakes' collectors are at Nasreen's shop on Salim Street, shouting at her right now.",
+      "l2": "Three of them. Nasreen fed half this bazaar in the hard years. Go — and come back in one piece.",
+      "o1": "Get to Nasreen's shop on Salim Street",
+      "o2": "Take down the collectors",
+      "l3": "God bless your hands! Now go — I hear sirens. I'll tell them all I saw was a cat.",
+      "o3": "Lose the police",
+      "l4": "Nasreen called. She says you were a lion — and that you still owe her a visit for tea. Come back safe."
+    },
+    "ch3_hama_taxi": {
+      "title": "Hama's Taxi",
+      "l1": "{{name}}! They say you chased the Snakes off Salim Street. Then maybe you can help an old taxi driver.",
+      "l2": "They took my taxi. Twenty years I drive that car — it knows every pothole between Sara and Bakrajo.",
+      "l3": "My cousin saw it at a garage on the edge of town, out by the Kirkuk Road. Get a car and bring my taxi home?",
+      "o1": "Get a car",
+      "o2": "Drive to the Snakes' garage near the Kirkuk Road",
+      "o3": "Take down the guards at the garage",
+      "o4": "Get in Hama's taxi",
+      "o5": "Bring the taxi back to Hama near Sara Square",
+      "l4": "My taxi! Not a scratch… well, one scratch. That one was there before. God keep your hands, {{name}}.",
+      "l5": "Tonight you eat with my family — my wife's biryani makes grown men cry. And this they left under my seat. Better in your hands than theirs."
+    },
+    "ch4_ledger": {
+      "title": "The Ledger",
+      "l1": "You must be {{name}}. I'm Shilan — I write for a small paper. The whole bazaar is talking about you.",
+      "l2": "The Snakes keep a ledger: every shop, every payment, every name. With it, nobody in court can look away.",
+      "l3": "It's in the depot warehouse, and it won't be unguarded. Bring it here to me — and please, be careful.",
+      "o1": "Go to the depot warehouse",
+      "o2": "Clear the Snakes out of the warehouse",
+      "o3": "Take the ledger",
+      "o4": "Bring the ledger to Shilan's office",
+      "o5": "Give the ledger to Shilan",
+      "l4": "This is it. Dates, amounts, names… and one letter on every page: T. Tofan — their boss.",
+      "l5": "I need a few days with this. Go and rest — you look like you need one of Mam Rahim's teas."
+    },
+    "ch5_tipoff": {
+      "title": "Tip-off",
+      "l1": "{{name}}, wait — my phone. A friend says someone tipped off the police about you. They're on their way.",
+      "l2": "The Snakes must know about the ledger. Get out of here, lose the police, then lie low at your uncle's flat.",
+      "o1": "Get to a car — fast",
+      "o2": "Lose the police",
+      "o3": "Lie low at Mam Rahim's flat near Sara Square",
+      "o4": "Sit down at the table",
+      "l3": "There you are! Sit. The dolma is still warm. Rahim, bring the tea — our {{name}} looks like a ghost.",
+      "l4": "The police are after you? Ha! In my day we only called the police when the neighbour's rooster crowed too early.",
+      "l5": "Stay here tonight. When I was young we read Nali and Mahwi on nights like this. Rest — morning reaches Goyzha first."
+    },
+    "ch6_tower": {
+      "title": "The Tower",
+      "l1": "The ledger points to one man: Tofan's money man. He meets his people in the tower district this afternoon.",
+      "l2": "No money man, no protection racket. Stop him — and get away before the police arrive.",
+      "o1": "Go to the tower district",
+      "o2": "Take down the money man and his bodyguards",
+      "o3": "Lose the police",
+      "l3": "The money man is finished, and the Snakes' cash with him. Tofan will be furious — be careful, {{name}}."
+    },
+    "ch7_azmar_road": {
+      "title": "Azmar Road",
+      "l1": "{{name}}! I just saw Tofan's convoy racing up the road to Azmar. Three cars, very angry faces.",
+      "l2": "If he gets over the mountain, he's gone for good. Take a car and go! The view up there is beautiful, by the way.",
+      "o1": "Get a car",
+      "o2": "Drive to the Azmar road",
+      "o3": "Race up to the Azmar viewpoint",
+      "o4": "Take down Tofan's guards at the viewpoint",
+      "l3": "So you're the one from Germany. You think one bazaar is worth all this trouble?",
+      "l4": "Enjoy the view. Next time we meet, the whole city will be watching.",
+      "l5": "He got away? Hmm. Come down, {{name}} — Mam Rahim has news, and it smells like Newroz."
+    },
+    "ch8_newroz": {
+      "title": "Newroz Night",
+      "l1": "Tonight is Newroz! The whole city goes up to Azadi Park — fires, music, families, children, everybody.",
+      "l2": "Shilan heard Tofan's crew wants to ruin it: start trouble in the streets around the park and scare people away.",
+      "l3": "Not on Newroz. Not in Slemani. Stop them out in the streets, far from the dancing — then find us by the fire.",
+      "o1": "Stop the saboteurs south of the park",
+      "o2": "Take down the saboteurs",
+      "o3": "Go to the east side of the park",
+      "o4": "Go to the north side of the park",
+      "l4": "Enough! You want this city? Come and take it from me.",
+      "o5": "Find Tofan",
+      "o6": "Stop Tofan",
+      "o7": "Join your family by the Newroz fire in Azadi Park",
+      "l5": "{{name}}! Come, come — the fire is lit. Look at them dance. Nobody even knew.",
+      "l6": "Eat something! Kulicha, dolma… you can't celebrate Newroz on an empty stomach.",
+      "l7": "The shopkeepers say the bazaar opens tomorrow without fear. That's the best Newroz gift there is.",
+      "l8": "And the ledger is with the court. This time nobody can look away. Newroz pîroz, {{name}}.",
+      "l9": "A toast — with tea, of course! To Slemani, to new days, and to the one who came home. Newroz pîroz!"
+    }
+  },
+  "toast": {
+    "started": "New job",
+    "complete": "Job done",
+    "failed": "Job failed — out of time",
+    "level": "Level up",
+    "levelUp": "Level up! {{level}}",
+    "chapter": "Chapter complete",
+    "failedDown": "Mission failed — you were knocked out",
+    "abandoned": "Mission abandoned",
+    "skipped": "Mission skipped",
+    "flyBlocked": "No flying now",
+    "qualityDown": "Graphics lowered to keep the game smooth"
+  },
+  "dialogue": {
+    "phone": "On the phone",
+    "next": "F / click to continue",
+    "tap": "Tap to continue"
+  },
+  "login": {
+    "welcome": "Sign in to save your character, money and progress.",
+    "google": "Sign in with Google",
+    "failed": "Sign-in did not work. Please try again."
+  },
+  "creator": {
+    "title": "Create your character",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "nameInvalid": "2–20 letters, numbers or spaces.",
+    "swatch": "{{label}} {{n}}",
+    "outfit": "Clothes",
+    "skin": "Skin",
+    "hair": "Hair",
+    "hairColor": "Hair colour",
+    "facialHair": "Facial hair",
+    "facialHairs": {
+      "none": "Clean-shaven",
+      "moustache": "Moustache",
+      "beard": "Beard"
+    },
+    "build": "Build",
+    "builds": {
+      "slim": "Slim",
+      "average": "Average",
+      "heavy": "Sturdy"
+    },
+    "top": "Top",
+    "bottom": "Trousers / skirt",
+    "shoes": "Shoes",
+    "random": "Random",
+    "outfits": {
+      "m_modern_casual": "Casual",
+      "m_tracksuit": "Tracksuit",
+      "m_formal": "Suit",
+      "m_rank_choxa": "Rank u choxa",
+      "f_modern": "Modern",
+      "f_modern_hijab": "Modern with hijab",
+      "f_kras": "Kurdish dress (kras)",
+      "f_abaya": "Abaya",
+      "m_shirt": "Shirt and jeans",
+      "m_jacket": "Jacket",
+      "m_rank_choxa_stripe": "Striped rank u choxa",
+      "f_coat": "Long coat"
+    },
+    "hairStyles": {
+      "short": "Short",
+      "long": "Long",
+      "none": "Shaved",
+      "elder": "Swept back",
+      "sidepart": "Side part",
+      "full": "Full",
+      "buzz": "Buzz cut",
+      "ponytail": "Ponytail",
+      "bun": "Bun",
+      "braid": "Braid",
+      "bob": "Bob"
+    },
+    "moustache": "Moustache",
+    "start": "Start in Sara Square"
+  },
+  "story": {
+    "title": "Return to Slemani",
+    "chapter": "Chapter {{n}}",
+    "next": "Next: talk to {{who}}",
+    "complete": "The End — thank you for playing"
+  },
+  "crew": {
+    "name": "Black Snakes",
+    "short": "Snakes",
+    "boss_money": "The money man",
+    "boss_tofan": "Tofan"
+  },
+  "pause": {
+    "mission": "Current mission",
+    "abandon": "Abandon mission",
+    "abandonConfirm": "Tap again to abandon",
+    "title": "Paused",
+    "tabGame": "Game",
+    "tabDisplay": "Display",
+    "tabSound": "Sound",
+    "tabProgress": "My Slemani",
+    "tabControls": "Controls"
+  },
+  "time": {
+    "hm": "{{h}} h {{m}} min",
+    "m": "{{m}} min",
+    "underMinute": "under a minute",
+    "never": "not saved yet",
+    "justNow": "just now",
+    "minutesAgo": "{{n}} min ago",
+    "hoursAgo": "{{n}} h ago",
+    "daysAgo": "{{n}} days ago"
+  },
+  "front": {
+    "tagline": "A story of coming home",
+    "back": "Back",
+    "continue": "Continue",
+    "newGame": "New game",
+    "settings": "Settings",
+    "credits": "Credits",
+    "menu": "Main menu",
+    "chapterOf": "Chapter {{n}} · {{title}}",
+    "storyComplete": "Story complete",
+    "played": "Played {{time}}",
+    "lastSaved": "Saved {{ago}}",
+    "confirmNew": {
+      "title": "Start a new game?",
+      "body": "Your saved progress stays in place until you confirm your new character. After that it is replaced and cannot be restored.",
+      "confirm": "Start new game",
+      "cancel": "Cancel"
+    },
+    "quitToTitle": "Quit to title",
+    "quitConfirm": {
+      "title": "Quit to the title screen?",
+      "body": "Your progress is saved automatically, so you can continue from where you left off.",
+      "confirm": "Quit to title"
+    },
+    "checkingAccount": "Checking your account…",
+    "version": "v{{version}}",
+    "didYouKnow": "Did you know?",
+    "facts": {
+      "founding": "Slemani was founded in 1784 by Ibrahim Pasha Baban, and it has been a city of poets, books and ideas ever since.",
+      "poets": "Nali, Mahwi, Piramerd and Sherko Bekas are among the poets Slemani remembers. Verses are quoted in teahouses as easily as in classrooms.",
+      "teahouses": "In the old teahouses around the Shaab quarter, friends argue about poetry, football and the weather over glasses of strong tea.",
+      "newroz": "At Newroz, fires are lit on the hills above the city to welcome the spring and the new year.",
+      "bazaar": "The bazaar is a maze of covered lanes where copper, spices, books and sweets are sold side by side.",
+      "hospitality": "In Slemani a guest is never left without tea. Accepting a glass is how every good conversation starts.",
+      "hewler": "Erbil is Hewlêr in Kurdish. The name goes back to ancient Arbela, one of the oldest cities in the world.",
+      "minaret": "The Mudhafaria Minaret, in Minaret Park, was built more than 800 years ago, under Sultan Muzaffar al-Din Gökböri.",
+      "textiles": "The Kurdish Textile Museum on the Citadel keeps kilims, carpets and felt woven by Kurdish families.",
+      "samiPark": "Sami Abdulrahman Park, one of the biggest parks in the city, was built on land that was once a military base.",
+      "sharPark": "Shar Park spreads out below the Citadel. On summer evenings families gather there by the fountains.",
+      "mountains": "Goyzha watches over the city, with Azmar rising behind it. On a clear day they are the first thing you see.",
+      "sara": "Sara Square is where the main streets of the city centre meet, and it is where your story begins."
+    }
+  },
+  "acct": {
+    "guest": "Guest",
+    "signIn": "Sign in",
+    "or": "or",
+    "cancel": "Cancel",
+    "working": "Please wait…",
+    "dismiss": "Dismiss",
+    "legalNav": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "offlineShort": "Offline",
+    "cloudDownShort": "Accounts unavailable",
+    "chip": {
+      "open": "Account: {{name}}",
+      "openGuest": "Guest profile: open the account page"
+    },
+    "sync": {
+      "idle": "Cloud save ready",
+      "saving": "Saving to your account",
+      "saved": "Saved to your account",
+      "error": "Could not save to your account"
+    },
+    "signin": {
+      "title": "Sign in",
+      "headline": "Take your story anywhere",
+      "lede": "Sign in with your Google account to keep your character and progress safe and pick up where you left off on any device.",
+      "b1": "Your progress on phone and computer",
+      "b1t": "Continue the same story wherever you play.",
+      "b2": "Your character is kept safe",
+      "b2t": "Clearing your browser or changing devices won't lose it.",
+      "b3": "Free, no ads",
+      "b3t": "Signing in costs nothing and we never show ads.",
+      "google": "Sign in with Google",
+      "busy": "Opening Google…",
+      "offline": "You're offline. Connect to the internet to sign in, or keep playing as a guest.",
+      "unavailable": "Sign-in isn't available right now. You can keep playing as a guest and try again later.",
+      "guest": "Play as guest",
+      "guestNote": "Your progress stays in this browser only.",
+      "stored": "If you sign in we store your Google name, email address and profile picture, plus your character and game progress. Nothing else.",
+      "consent": "By signing in you agree to the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>."
+    },
+    "account": {
+      "title": "Account",
+      "profile": "Your profile",
+      "google": "Google account",
+      "cloud": "Cloud save",
+      "saved": "Saved {{ago}}",
+      "sync_idle": "Your progress is saved to your account automatically as you play.",
+      "sync_saving": "Saving…",
+      "sync_error": "Couldn't reach the server — your progress is kept here and will be saved when it's back.",
+      "character": "Character",
+      "noCharacter": "Not created yet",
+      "signOut": "Sign out",
+      "dangerTitle": "Danger zone",
+      "deleteHelp": "Permanently delete your account, character and progress from our server.",
+      "delete": "Delete account"
+    },
+    "guestPage": {
+      "title": "Playing as a guest",
+      "body": "Your character and progress are saved in this browser only.",
+      "warn": "Clearing site data or switching device means starting again.",
+      "character": "Character: {{name}}",
+      "ctaTitle": "Keep your progress safe",
+      "ctaBody": "Sign in with Google to save it to an account.",
+      "eraseHelp": "Erase the character and progress stored in this browser. This can't be undone.",
+      "erase": "Erase this browser's data"
+    },
+    "delete": {
+      "title": "Delete your account?",
+      "body": "This permanently deletes your account, your character and all your progress from our server. It happens immediately and cannot be undone.",
+      "guestKept": "The guest profile in this browser is not touched.",
+      "understand": "I understand this can't be undone",
+      "confirm": "Delete forever",
+      "failed": "Couldn't delete your account. Check your connection and try again."
+    },
+    "erase": {
+      "title": "Erase this browser's data?",
+      "body": "This permanently deletes the character and progress saved in this browser. It cannot be undone.",
+      "cloudKept": "An account you may have elsewhere is not affected.",
+      "confirm": "Erase forever",
+      "failed": "Couldn't erase the data. Please try again."
+    },
+    "import": {
+      "titleOffer": "Bring your progress into your account?",
+      "titleConflict": "Which progress do you want to keep?",
+      "offerBody": "You have progress saved in this browser as a guest. Your account is empty, so you can bring that progress in.",
+      "conflictBody": "Both this browser and your account have progress. Choose the one to keep — the other will be replaced in your account.",
+      "thisBrowser": "This browser",
+      "yourAccount": "Your account",
+      "chapter": "Chapter {{n}} · {{title}}",
+      "storyDone": "Story complete",
+      "character": "Character",
+      "progress": "Story",
+      "level": "Level",
+      "cash": "Cash",
+      "played": "Played",
+      "saved": "Last saved",
+      "bring": "Bring it into my account",
+      "fresh": "Start fresh in my account",
+      "keepNote": "Either way, the guest save stays in this browser.",
+      "confirm": "Confirm",
+      "effectGuest": "Your account will use the progress from this browser. The progress now in your account is replaced; the save in this browser is not deleted.",
+      "effectCloud": "Your account keeps its own progress. The save in this browser is not used or deleted.",
+      "effectNone": "Select one to continue."
+    },
+    "notice": {
+      "signedIn": "Signed in — your progress is saved to your account",
+      "signedOut": "You're signed out. You can keep playing as a guest.",
+      "cancelled": "Sign-in was cancelled. You can keep playing as a guest.",
+      "failed": "Sign-in didn't work. Please try again, or keep playing as a guest.",
+      "unavailable": "Sign-in isn't available right now. You can keep playing as a guest.",
+      "offline": "You're offline — playing as a guest for now.",
+      "cloudDown": "Couldn't reach your account right now — playing as a guest. Try signing in later.",
+      "deleted": "Your account and its data were deleted.",
+      "erased": "This browser's data was erased.",
+      "imported": "Your progress is now in your account.",
+      "restored": "Your save was damaged, so it was restored from the last good copy.",
+      "newerLocal": "This browser had newer progress than your account, so it was kept and uploaded. The older save is kept as a backup.",
+      "storageFull": "This browser's storage is full, so progress is only kept until you close the game. Free up space or sign in to save it."
+    }
+  },
+  "legal": {
+    "effective": "Effective {{date}}",
+    "toGame": "Back to the game",
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This policy explains what Slemani Streets collects, why, and the choices you have. In short: you can play as a guest without an account; we only count anonymous page visits. If you sign in with Google, we store only what is needed to keep your progress safe.",
+      "s1": {
+        "title": "Who runs the game",
+        "body": "Slemani Streets is a free browser game made by its developer (\"we\", \"us\"), a fictional story set in the city of Sulaymaniyah. We operate this website and are responsible for the data described here."
+      },
+      "s2": {
+        "title": "What we collect",
+        "body": "If you play as a guest, we collect no personal data. Your character and progress are saved in your own browser and are never sent to us.\n\nFor everyone, guest or signed in, we count anonymous page visits with Vercel Web Analytics, our hosting provider's privacy-friendly analytics: the page visited, the referring site, country, browser, operating system and device type. It uses no cookies, stores no IP addresses, and cannot tell who you are or follow you across other sites; visits are told apart only by a value that resets every day. We use it only to see how many people play and on which devices.\n\nIf you sign in with Google, we receive and store:\n\n- Your Google account ID (a number that identifies your account to us), your name, your email address and the web address of your profile picture.\n- Your character: its name and appearance.\n- Your progress: money, experience, finished missions, total play time, where an unfinished mission resumes, lifetime stats (such as distance walked and driven), milestones, collectibles found, and when you last played and saved.\n\nWe do not receive your Google password, contacts, files or any other Google data."
+      },
+      "s3": {
+        "title": "Why we use it",
+        "body": "Only to sign you in, to show who you are signed in as, and to save your character and progress so you can continue on another phone or computer. We use it for nothing else."
+      },
+      "s4": {
+        "title": "What we do not do",
+        "body": "- We show no ads and we do not sell, rent or trade data.\n- We use no tracking pixels, advertising identifiers, cross-site tracking or fingerprinting. The only analytics is the anonymous visit count described above.\n- We load no third-party scripts; everything the game needs, the analytics script included, is served from our own site.\n- We share your data with no one, apart from the hosting and database providers that run the service for us.\n\nWhen you choose to sign in, you leave the game for Google's own sign-in page. What Google does there is governed by Google's privacy policy, not this one."
+      },
+      "s5": {
+        "title": "Cookies and browser storage",
+        "body": "- A session cookie: when you sign in we set one httpOnly cookie (scripts cannot read it) that keeps you signed in for 30 days. It is removed when you sign out or delete your account.\n- Short-lived sign-in cookies: for about ten minutes during sign-in, two security cookies (an OAuth state value and a PKCE code verifier) protect you from forged sign-ins. They are cleared as soon as sign-in finishes.\n- Browser storage (localStorage): your guest character and progress, your settings, your language, and a note of which guest save you already decided about when signing in. It stays in your browser; clear your site data to remove it.\n\nThese are strictly necessary for the game to work."
+      },
+      "s6": {
+        "title": "Where it is stored",
+        "body": "Account data is kept in a Cloudflare D1 database run by a database provider chosen by the operator, and the website and its server functions are run by a hosting provider. They process data only to operate the service and may use data centres outside Iraq. Your profile picture is not copied: your browser loads it directly from Google's servers when it is shown. We use reasonable safeguards such as encrypted connections and a signed session cookie, but no service is perfectly secure."
+      },
+      "s7": {
+        "title": "How long we keep it",
+        "body": "Until you delete your account. Deletion from the Account page in the game is immediate and permanent: your account, character and progress are removed from our database. Copies in provider backups, if any, expire on the provider's normal schedule. Guest data stays in your browser until you clear it or use \"Erase this browser's data\"."
+      },
+      "s8": {
+        "title": "Your rights and choices",
+        "body": "You can see what we hold about you on the Account page (name, email, character, progress), sign out at any time, and delete everything from that page. Depending on where you live you may have further rights, such as correction, export, or complaining to a data-protection authority; contact us and we will help."
+      },
+      "s9": {
+        "title": "Children",
+        "body": "The game is not intended for children under 13 and we do not knowingly collect their personal data. If you believe a child has created an account, contact us and we will delete it."
+      },
+      "s10": {
+        "title": "Changes to this policy",
+        "body": "We may update this policy as the game changes. The effective date above shows the latest version, and if a change affects how we use your data we will say so clearly in the game."
+      },
+      "contact": {
+        "title": "Contact",
+        "bodyEmail": "Questions about this policy or your data? Write to us:",
+        "bodyNoEmail": "To remove your data you do not need to contact anyone: use the Account page in the game to delete your account or erase this browser's data at any time."
+      }
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "These are the simple rules for playing Slemani Streets. By using the game you agree to them.",
+      "s1": {
+        "title": "Acceptance",
+        "body": "By opening or playing the game, or by signing in, you agree to these Terms and to the Privacy Policy. If you do not agree, please do not use the game."
+      },
+      "s2": {
+        "title": "A fictional story",
+        "body": "Slemani Streets is a fictional story set in a stylised version of the real city of Sulaymaniyah. All characters, crews, police and events are invented. No real person, business, political party, security force or organisation is depicted, and any resemblance is coincidental. The city's mosques, shrines and memorials are shown with respect; please play in the same spirit."
+      },
+      "s3": {
+        "title": "Fair use and conduct",
+        "body": "- Names you choose for your character must not be offensive. Names are checked and some are not accepted.\n- Do not try to break, overload or probe the service, or to access other people's accounts or data.\n- Do not copy or resell the game or present it as your own.\n\nWe may suspend or remove an account that breaks these rules."
+      },
+      "s4": {
+        "title": "Your account",
+        "body": "You sign in with your Google account and are responsible for keeping it secure. You can sign out at any time and delete your account from the Account page in the game; deletion is immediate and cannot be undone. Playing as a guest needs no account."
+      },
+      "s5": {
+        "title": "Availability and no warranty",
+        "body": "The game is free and provided \"as is\" and \"as available\". It is made by an independent developer, and we do not promise it will be uninterrupted or free of bugs, or that saved progress will never be lost. Guest progress lives only in your browser."
+      },
+      "s6": {
+        "title": "Limit of liability",
+        "body": "As far as the law allows, we are not liable for indirect or consequential loss, or for lost game progress, arising from your use of the game. Nothing in these Terms limits any right you have by law that cannot be limited."
+      },
+      "s7": {
+        "title": "Changes",
+        "body": "We may change the game or these Terms. The effective date above shows the latest version. If you keep playing after a change, you accept the updated Terms."
+      },
+      "contact": {
+        "title": "Contact",
+        "bodyEmail": "Questions about these Terms? Write to us:",
+        "bodyNoEmail": "You can delete your account or erase this browser's data yourself at any time from the Account page in the game."
+      }
+    }
+  },
+  "studio": {
+    "title": "Create your character",
+    "steps": {
+      "label": "Steps",
+      "create": "Create",
+      "confirm": "Confirm"
+    },
+    "tabs": {
+      "label": "Character options",
+      "identity": "Identity",
+      "appearance": "Appearance",
+      "clothing": "Clothing"
+    },
+    "stage": {
+      "rotateLeft": "Turn left",
+      "rotateRight": "Turn right",
+      "view": "View",
+      "body": "Body",
+      "face": "Face",
+      "resetView": "Reset view",
+      "hint": "Drag to turn the view"
+    },
+    "counter": "{{n}}/{{max}}",
+    "nameHint": "2–20 letters. Mam Rahim will greet you by this name.",
+    "nameProblem": {
+      "empty": "Please enter a name",
+      "tooShort": "A name needs at least 2 characters",
+      "tooLong": "A name can have up to 20 characters",
+      "badChars": "Use only letters, numbers, spaces and . - _ '",
+      "blocked": "Please choose a different name"
+    },
+    "look": {
+      "label": "Look",
+      "man": "Man",
+      "woman": "Woman"
+    },
+    "skinTone": "Skin tone {{n}} of {{total}}",
+    "hairCovered": {
+      "f_modern_hijab": "Hair is covered by the hijab",
+      "f_abaya": "Hair is covered by the abaya",
+      "f_coat": "Hair is covered by the headscarf"
+    },
+    "colours": "Colours",
+    "colour": "Colour",
+    "oneColour": "This outfit is one colour from top to bottom.",
+    "actions": {
+      "random": "Randomize",
+      "undo": "Undo",
+      "reset": "Reset"
+    },
+    "confirm": {
+      "title": "Ready, {{name}}?",
+      "back": "Back to studio",
+      "start": "Start the story",
+      "story": "Your story begins in Sara Square, where Mam Rahim is waiting with tea.",
+      "freeRoam": "Free roam",
+      "freeRoamNote": "Free roam: no missions, just the city. You can turn the story on any time in the pause menu."
+    }
+  },
+  "intro": {
+    "chapterN": "Chapter {{n}}",
+    "location": "Sara Square · Slemani",
+    "arrive": "Mam Rahim has kept the tea warm for you.",
+    "skip": "Skip",
+    "chapter1": "Chapter One",
+    "chapter2": "Chapter Two",
+    "chapter3": "Chapter Three",
+    "chapter4": "Chapter Four",
+    "chapter5": "Chapter Five",
+    "chapter6": "Chapter Six",
+    "chapter7": "Chapter Seven",
+    "chapter8": "Chapter Eight"
+  },
+  "tips": {
+    "gotIt": "Got it",
+    "dismiss": "Dismiss tip",
+    "chip": {
+      "enter": "Enter",
+      "esc": "Esc",
+      "space": "Space",
+      "mouse": "Mouse",
+      "leftStick": "Left stick",
+      "dragRight": "Drag on the right side",
+      "minimap": "Minimap",
+      "phone": "Phone",
+      "shift": "Shift"
+    },
+    "move": {
+      "title": "Walk around",
+      "keyboard": "Use W A S D or the arrow keys to walk.",
+      "touch": "Hold the left side of the screen and slide to walk."
+    },
+    "look": {
+      "title": "Look around",
+      "keyboard": "Click the game once, then move the mouse to look. Esc gives the mouse back.",
+      "touch": "Drag a finger on the right side of the screen to look."
+    },
+    "aim": {
+      "title": "Aim and shoot",
+      "keyboard": "Press 1–4 for a weapon, hold the right mouse button to aim, click to fire.",
+      "touch": "Tap Weapon, switch Aim on, then hold Fire — drag on Fire to look while shooting."
+    },
+    "sprint": {
+      "title": "Pick up the pace",
+      "keyboard": "Hold {{key}} while you walk to run.",
+      "touch": "Hold the Run button while you walk."
+    },
+    "map": {
+      "title": "Find your way",
+      "keyboard": "Press M to open the map and see where you are going.",
+      "touch": "Tap the minimap to open the full map."
+    },
+    "talk": {
+      "title": "Say hello",
+      "keyboard": "Stand close to someone with a marker and press {{key}} to talk.",
+      "touch": "Stand close to someone with a marker and tap the Talk button."
+    },
+    "car": {
+      "title": "Take a ride",
+      "keyboard": "Stand next to a car and press {{key}} to get in.",
+      "touch": "Stand next to a car and tap the Get in button."
+    },
+    "drive": {
+      "title": "Behind the wheel",
+      "keyboard": "W is gas, S is brake and reverse, A and D steer, Space is the handbrake.",
+      "touch": "Hold Gas to go, Brake to slow, and steer with the pad on the left."
+    },
+    "greet": {
+      "title": "Wave hello",
+      "keyboard": "Someone is close by. Press {{key}} to greet them.",
+      "touch": "Someone is close by. Tap Greet to say hello."
+    },
+    "jobs": {
+      "title": "Find some work",
+      "keyboard": "Press T for your phone, then open Jobs.",
+      "touch": "Tap the phone at the top, then open Jobs."
+    },
+    "race": {
+      "title": "Beat the clock",
+      "keyboard": "On your phone (T), open Races and pick a time trial.",
+      "touch": "On your phone, open Races and pick a time trial."
+    }
+  },
+  "brand": {
+    "madeBy": "Made by",
+    "skipHint": "Press any key or tap to skip"
+  },
+  "gfx_prompt": {
+    "title": "Use your phone’s full graphics power?",
+    "body": "A much sharper picture with shadows, at a steady 30 FPS. Uses more battery and the phone may get warm. You can change this in Settings.",
+    "allow": "Allow",
+    "deny": "Not now"
+  }
+}

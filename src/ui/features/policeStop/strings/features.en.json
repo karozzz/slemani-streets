@@ -1,0 +1,11 @@
+{
+  "policeStop": {
+    "call": "Police! Please stop there.",
+    "holdFoot": "Stand still with empty hands",
+    "holdCar": "Stop the car and stay inside",
+    "waiting": "Waiting for the officer",
+    "fined": "Stopped. Fine paid",
+    "finedSub": "{{amount}} IQD",
+    "warned": "Stopped. A warning this time"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "barks": {
+    "prompt": "Greet",
+    "gift": "Give a gift",
+    "gifted": {
+      "tea_pack": "You gave a pack of tea. +{{xp}} XP",
+      "spices": "You gave a bag of spices. +{{xp}} XP"
+    }
+  },
+  "stats": {
+    "greetings": "Greetings"
+  }
+}

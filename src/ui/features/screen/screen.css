@@ -1,0 +1,64 @@
+/* Rotate card (G07): covers play on an upright phone; above every HUD piece and the feature column. */
+.rotate-card {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: calc(24px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+  background: var(--c-panel-solid);
+  color: var(--c-ink);
+  font-family: var(--font-ui);
+  text-align: center;
+}
+.rotate-card p {
+  margin: 0;
+  max-inline-size: 18em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.rotate-icon {
+  width: 96px;
+  height: 96px;
+  fill: none;
+  stroke: var(--c-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: rotate-hint 2.4s ease-in-out infinite;
+}
+.rotate-fullscreen {
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rotate-fullscreen:focus-visible {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 2px;
+}
+@keyframes rotate-hint {
+  0%,
+  30% {
+    transform: rotate(0deg);
+  }
+  60%,
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotate-icon {
+    animation: none;
+    transform: rotate(-90deg);
+  }
+}
